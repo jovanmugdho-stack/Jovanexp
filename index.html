@@ -4,2676 +4,1222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b19">
-<title>Convert with JOVAN | Premium File Studio</title>
+<meta name="description" content="Jovan Ponuel Biswas | CSE Student, Technology Enthusiast and Creative Explorer">
+<title>Jovan Biswas | Personal Portfolio</title>
 
-<!-- PDF Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-
-<!-- Image Support -->
-<script src="https://cdn.jsdelivr.net/npm/heic2any/dist/heic2any.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/utif/3.1.0/UTIF.min.js"></script>
-
-<!-- Other Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
-<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root{
- --bg:#060a17;
- --panel:#14213d;
- --blue:#347dff;
- --purple:#854bff;
- --white:#f5f7ff;
- --muted:#9baaca;
-}
-
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
-
-body{
- background:var(--bg);
- color:var(--white);
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
-}
-
-.background{
- position:fixed;
- inset:0;
- z-index:-5;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 15% 15%,#142c5c,transparent 45%),
- radial-gradient(ellipse at 85% 70%,#30164f,transparent 45%),
- #060a17;
-}
-
-.wave{
- position:absolute;
- width:200%;
- height:340px;
- left:-50%;
- bottom:5%;
- border:2px solid rgba(70,130,255,.13);
- border-radius:45%;
- background:linear-gradient(90deg,transparent,rgba(48,112,255,.09),rgba(151,75,255,.09),transparent);
- animation:waveMove 18s linear infinite;
-}
-
-.wave.two{
- bottom:15%;
- animation-duration:25s;
- opacity:.5;
-}
-
-@keyframes waveMove{
- from{transform:rotate(0deg)}
- to{transform:rotate(360deg)}
-}
-
-.stars{
- position:absolute;
- inset:0;
-}
-
-.star{
- position:absolute;
- width:4px;
- height:4px;
- border-radius:50%;
- background:#a6caff;
- box-shadow:0 0 12px #579aff,0 0 25px #785aff;
- animation:starMove var(--duration) infinite alternate ease-in-out;
-}
-
-@keyframes starMove{
- from{transform:translateY(0) scale(.5);opacity:.2}
- to{transform:translateY(-110px) scale(1.8);opacity:1}
-}
-
-/* HEADER */
-
-header{
- position:sticky;
- top:0;
- z-index:20;
- min-height:76px;
- padding:12px 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:rgba(7,11,25,.85);
- backdrop-filter:blur(20px);
- border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-.brand{
- display:flex;
- align-items:center;
- gap:10px;
-}
-
-.brand img{
- width:34px;
- height:34px;
- object-fit:cover;
- border-radius:9px;
- border:1px solid rgba(125,169,255,.8);
- padding:2px;
- background:#172541;
- box-shadow:0 0 9px #347dff,0 0 18px rgba(133,75,255,.35);
- transition:.3s;
-}
-
-.brand img:hover{
- transform:scale(1.09);
- box-shadow:0 0 15px #559dff;
-}
-
-.logo{
- font-size:clamp(13px,2.5vw,22px);
- font-weight:900;
- letter-spacing:-.7px;
- white-space:nowrap;
-}
-
-.logo span{
- background:linear-gradient(90deg,#58a8ff,#a16aff);
- color:transparent;
- -webkit-background-clip:text;
-}
-
-.header-tag{
- padding:10px 15px;
- border:1px solid rgba(113,155,255,.3);
- border-radius:30px;
- font-size:10px;
- color:#b7ccff;
- letter-spacing:1px;
-}
-
-/* HERO */
-
-.hero{
- text-align:center;
- padding:80px 18px 55px;
-}
-
-.badge{
- display:inline-block;
- padding:10px 18px;
- border:1px solid rgba(93,146,255,.4);
- border-radius:30px;
- color:#a8c5ff;
- background:rgba(45,101,220,.13);
- box-shadow:0 0 20px rgba(56,117,255,.17);
- font-size:11px;
- font-weight:800;
- margin-bottom:25px;
-}
-
-.hero h1{
- font-size:clamp(36px,7vw,68px);
- font-weight:900;
- line-height:1.15;
- letter-spacing:-2px;
-}
-
-.gradient{
- background:linear-gradient(90deg,#53aaff,#9d6cff,#51e0ff);
- color:transparent;
- -webkit-background-clip:text;
-}
-
-.hero p{
- max-width:650px;
- margin:20px auto 28px;
- color:var(--muted);
- line-height:1.8;
- font-size:14px;
-}
-
-.search{
- width:min(480px,90%);
- margin:auto;
-}
-
-.search input{
- width:100%;
- padding:16px 20px;
- background:rgba(18,29,52,.9);
- border:1px solid rgba(116,157,255,.25);
- border-radius:15px;
- color:white;
- outline:none;
- font-size:14px;
-}
-
-.search input:focus{
- border-color:#6c9bff;
- box-shadow:0 0 25px rgba(66,126,255,.3);
-}
-
-/* TOOL CARDS */
-
-main{
- width:min(1120px,90%);
- margin:auto;
-}
-
-.section{
- margin-bottom:55px;
-}
-
-.section h2{
- font-size:23px;
- margin-bottom:9px;
-}
-
-.section-sub{
- font-size:13px;
- color:var(--muted);
- margin-bottom:23px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
- gap:18px;
- perspective:1200px;
-}
-
-.card{
- min-height:165px;
- padding:22px;
- border-radius:20px;
- position:relative;
- overflow:hidden;
- cursor:pointer;
- background:linear-gradient(145deg,#1b2b4c,#0b1429);
- border:1px solid rgba(135,166,255,.2);
- box-shadow:
- 9px 11px 25px rgba(0,0,0,.4),
- inset 1px 1px 2px rgba(255,255,255,.12);
- transition:transform .4s,border-color .4s,box-shadow .4s;
- transform-style:preserve-3d;
- perspective:1000px;
- isolation:isolate;
- animation:cardFloat 5s ease-in-out infinite;
- animation-delay:var(--delay,0s);
-}
-
-.card::before{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(
-  125deg,
-  transparent 20%,
-  rgba(112,165,255,.16) 45%,
-  transparent 70%
- );
- transform:translateX(-120%);
- transition:transform .7s ease;
- pointer-events:none;
- z-index:0;
-}
-
-.card:hover::before{
- transform:translateX(120%);
-}
-
-.card:hover{
- transform:perspective(900px) rotateX(7deg) rotateY(-7deg) translateY(-9px) scale(1.025);
- border-color:#79aaff;
- box-shadow:
- 0 22px 45px rgba(48,112,255,.28),
- 0 0 25px rgba(133,75,255,.18),
- inset 0 0 18px rgba(255,255,255,.08);
-}
-
-.card:active{
- transform:scale(.97);
-}
-
-.card-icon{
- width:44px;
- height:44px;
- display:grid;
- place-items:center;
- font-size:22px;
- border-radius:13px;
- background:linear-gradient(145deg,#327fff,#8545f5);
- box-shadow:0 7px 20px rgba(58,107,255,.4);
- margin-bottom:15px;
- transform:translateZ(35px);
- transition:.4s;
-}
-
-.card:hover .card-icon{
- transform:translateZ(55px) scale(1.12) rotate(-5deg);
-}
-
-.card h3{
- font-size:14px;
- margin-bottom:9px;
- transform:translateZ(25px);
-}
-
-.card p{
- font-size:11px;
- color:#9aaaca;
- line-height:1.6;
- transform:translateZ(15px);
+:root {
+  --bg:#090d1a;
+  --surface:#11182a;
+  --surface2:#172139;
+  --text:#f3f5ff;
+  --muted:#9ca9c1;
+  --accent:#927cff;
+  --cyan:#43d9ef;
+  --border:rgba(255,255,255,.09);
+  --nav:rgba(9,13,26,.78);
 }
 
-.card-arrow{
- position:absolute;
- right:20px;
- bottom:18px;
- color:#82aaff;
- transform:translateZ(30px);
+body.light {
+  --bg:#f5f6fb;
+  --surface:#ffffff;
+  --surface2:#edf0fa;
+  --text:#192139;
+  --muted:#65718a;
+  --accent:#705be8;
+  --cyan:#078da9;
+  --border:rgba(30,40,80,.12);
+  --nav:rgba(245,246,251,.82);
 }
 
-@keyframes cardFloat{
- 0%,100%{translate:0 0}
- 50%{translate:0 -5px}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
 }
 
-/* MODAL */
-
-.overlay{
- display:none;
- position:fixed;
- inset:0;
- z-index:100;
- padding:12px;
- background:rgba(0,0,0,.85);
- backdrop-filter:blur(13px);
- align-items:center;
- justify-content:center;
-}
-
-.overlay.active{
- display:flex;
-}
-
-.modal{
- width:min(660px,100%);
- max-height:94dvh;
- overflow-y:auto;
- padding:28px;
- border-radius:25px;
- background:linear-gradient(145deg,#192744,#0b1327);
- border:1px solid rgba(125,163,255,.32);
- box-shadow:
- 20px 25px 70px rgba(0,0,0,.7),
- inset 2px 2px 4px rgba(255,255,255,.1);
-}
-
-.modal-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
-}
-
-.modal-top h2{
- font-size:23px;
-}
-
-.close{
- width:45px;
- height:45px;
- border:0;
- border-radius:13px;
- background:#26334e;
- color:white;
- font-size:25px;
- cursor:pointer;
-}
-
-.description{
- color:#9faecc;
- font-size:13px;
- line-height:1.7;
- margin:19px 0;
-}
-
-/* UPLOAD */
-
-.upload{
- padding:27px 15px;
- text-align:center;
- background:rgba(5,13,30,.55);
- border:2px dashed rgba(105,153,255,.4);
- border-radius:18px;
- transition:.2s;
-}
-
-.upload.drag{
- border-color:#67a4ff;
- background:rgba(53,115,255,.16);
- box-shadow:0 0 25px rgba(57,119,255,.2);
-}
-
-.upload-icon{
- font-size:40px;
- margin-bottom:10px;
-}
-
-.upload p{
- font-size:13px;
- color:#b5c4df;
- margin-bottom:15px;
-}
-
-.upload input{
- max-width:100%;
- font-size:12px;
- color:#bdcbe5;
-}
-
-/* FILE PREVIEW */
-
-.file-list{
- margin-top:16px;
- display:flex;
- flex-direction:column;
- gap:10px;
-}
-
-.file-item{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- padding:11px;
- background:#101d36;
- border:1px solid #293c5d;
- border-radius:12px;
- font-size:11px;
- color:#c8d5ed;
- overflow:hidden;
- min-height:85px;
-}
-
-.file-thumb{
- width:65px;
- height:65px;
- min-width:65px;
- object-fit:cover;
- border-radius:9px;
- background:#071124;
- border:1px solid #40577e;
-}
-
-.file-thumb.pdf-thumb{
- object-fit:contain;
- background:white;
-}
-
-.file-details{
- flex:1;
- min-width:0;
-}
-
-.file-details strong{
- display:block;
- font-size:12px;
- overflow-wrap:anywhere;
- margin-bottom:5px;
-}
-
-.file-details small{
- color:#91a8cf;
- font-size:10px;
-}
-
-.file-item button{
- background:#482a48;
- border:0;
- border-radius:7px;
- color:white;
- padding:8px 10px;
- cursor:pointer;
- flex-shrink:0;
-}
-
-/* OPTIONS */
-
-.options{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
- margin-top:18px;
-}
-
-.field{
- display:flex;
- flex-direction:column;
- gap:8px;
- color:#afbedb;
- font-size:12px;
-}
-
-.field input,
-.field select,
-.field textarea{
- width:100%;
- padding:12px;
- border:1px solid #34496f;
- border-radius:10px;
- background:#0b1428;
- color:white;
- outline:none;
- font:inherit;
-}
-
-.field textarea{
- min-height:170px;
- resize:vertical;
- line-height:1.6;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus{
- border-color:#6e9eff;
- box-shadow:0 0 15px rgba(68,124,255,.17);
-}
-
-.full{
- grid-column:1/-1;
-}
-
-/* BUTTONS */
-
-.btn{
- width:100%;
- padding:16px;
- margin-top:20px;
- border:0;
- border-radius:13px;
- color:white;
- font-size:14px;
- font-weight:800;
- cursor:pointer;
- background:linear-gradient(100deg,#2879ff,#873ef2);
- box-shadow:0 9px 25px rgba(75,92,255,.25);
- transition:.25s;
-}
-
-.btn:hover{
- filter:brightness(1.15);
- transform:translateY(-2px);
-}
-
-.btn:active{
- transform:scale(.98);
-}
-
-.btn:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-
-.secondary{
- background:linear-gradient(100deg,#087e9c,#2674d8);
-}
-
-#status{
- margin-top:15px;
- color:#b7c9e9;
- font-size:12px;
- line-height:1.7;
- overflow-wrap:anywhere;
-}
-
-#resultArea{
- margin-top:17px;
-}
-
-.result-info{
- color:#8fe6bc;
- font-size:12px;
- margin-bottom:10px;
-}
-
-.result-box{
- width:100%;
- min-height:160px;
- padding:14px;
- color:#e3ecff;
- background:#071124;
- border:1px solid #34496f;
- border-radius:12px;
- resize:vertical;
- font:12px/1.7 monospace;
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  transition:background .35s,color .35s;
 }
 
-/* PDF PAGE PREVIEW */
+a {text-decoration:none;color:inherit}
+button {font:inherit;cursor:pointer}
 
-.page-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:10px;
- margin-top:15px;
+#space {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
 }
 
-.page-card{
- padding:9px;
- background:#0a1428;
- border:1px solid #304263;
- border-radius:10px;
+.container {
+  width:min(1160px,90%);
+  margin:auto;
 }
 
-.page-card canvas{
- display:block;
- width:100%;
- height:auto;
- background:white;
+header {
+  position:fixed;
+  z-index:100;
+  width:100%;
+  top:0;
+  border-bottom:1px solid var(--border);
+  background:var(--nav);
+  backdrop-filter:blur(20px);
 }
 
-.page-card label{
- display:flex;
- gap:5px;
- font-size:11px;
- margin-top:8px;
- color:#c6d6f4;
+.nav {
+  height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-/* FOOTER */
-
-footer{
- margin-top:75px;
- padding:42px 15px;
- text-align:center;
- background:rgba(6,10,23,.8);
- border-top:1px solid rgba(255,255,255,.08);
+.logo {
+  font-family:'Space Grotesk';
+  font-weight:700;
+  font-size:25px;
+  letter-spacing:-1.5px;
 }
 
-footer h2{
- font-size:23px;
- margin-bottom:12px;
-}
+.logo span {color:var(--accent)}
 
-footer p{
- color:#8e9bb6;
- font-size:12px;
- line-height:2;
+.links {
+  display:flex;
+  align-items:center;
+  gap:25px;
 }
 
-footer a{
- color:#81aaff;
- text-decoration:none;
+.links a {
+  color:var(--muted);
+  font-size:12px;
+  transition:.3s;
 }
-
-/* MOBILE */
-
-@media(max-width:600px){
-
- header{
-  padding:12px 4%;
-  min-height:65px;
- }
-
- .brand{gap:7px}
-
- .brand img{
-  width:29px;
-  height:29px;
- }
-
- .header-tag{
-  font-size:8px;
-  padding:8px;
- }
 
- .hero{
-  padding-top:60px;
- }
+.links a:hover {color:var(--cyan)}
 
- .grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+.nav-right {
+  display:flex;
+  align-items:center;
   gap:12px;
- }
+}
 
- .card{
-  padding:15px;
-  min-height:155px;
- }
+.theme,.menu {
+  width:39px;
+  height:39px;
+  border-radius:50%;
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+}
 
- .card h3{font-size:12px}
- .card p{font-size:10px}
+.menu {display:none}
 
- .card:hover{
-  transform:translateY(-3px);
- }
+section {
+  position:relative;
+  z-index:1;
+  padding:110px 0;
+}
 
- .modal{
-  padding:22px 16px;
- }
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:125px;
+}
 
- .options{
-  grid-template-columns:1fr;
- }
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:35px;
+}
 
- .page-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
+.availability {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--border);
+  padding:10px 15px;
+  border-radius:30px;
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin-bottom:30px;
+}
 
- .file-item{
-  padding:9px;
-  gap:8px;
- }
+.green-dot {
+  height:7px;
+  width:7px;
+  border-radius:50%;
+  background:#46e5a3;
+  box-shadow:0 0 12px #46e5a3;
+}
 
- .file-thumb{
-  width:55px;
-  height:65px;
-  min-width:55px;
- }
+h1,h2,h3,h4 {
+  font-family:'Space Grotesk',sans-serif;
+}
 
- .file-details strong{font-size:10px}
- .file-details small{font-size:9px}
+.hero h1 {
+  font-size:clamp(52px,7vw,88px);
+  line-height:1.02;
+  letter-spacing:-5px;
+}
 
- .file-item button{
-  padding:7px;
+.gradient {
+  background:linear-gradient(110deg,#a28aff,#50d8ee,#9c8aff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.role {
+  font-size:18px;
+  color:var(--muted);
+  margin-top:24px;
+  min-height:28px;
+}
+
+#typing {color:var(--cyan);font-weight:700}
+
+.hero-desc {
+  color:var(--muted);
+  max-width:520px;
+  font-size:14px;
+  line-height:1.95;
+  margin-top:20px;
+}
+
+.actions {
+  display:flex;
+  gap:13px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:14px 22px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  transition:.3s;
+}
+
+.btn:hover {transform:translateY(-4px)}
+
+.primary {
+  background:linear-gradient(110deg,#8069ed,#398bdc);
+  color:white;
+  box-shadow:0 8px 28px rgba(120,100,230,.22);
+}
+
+.secondary {
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+
+.visual {
+  height:480px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  perspective:1000px;
+}
+
+.orbit {
+  position:absolute;
+  width:350px;
+  height:350px;
+  border:1px solid rgba(146,124,255,.28);
+  border-radius:50%;
+  transform:rotateX(70deg);
+  animation:orbit 15s linear infinite;
+}
+
+.orbit.second {
+  width:430px;
+  height:430px;
+  border-color:rgba(67,217,239,.17);
+  animation-direction:reverse;
+}
+
+@keyframes orbit {
+  to {transform:rotateX(70deg) rotateZ(360deg)}
+}
+
+.scene {
+  width:170px;
+  height:170px;
+  perspective:900px;
+  z-index:2;
+}
+
+.cube {
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  animation:cube 15s linear infinite;
+}
+
+@keyframes cube {
+  to {transform:rotateX(335deg) rotateY(360deg)}
+}
+
+.face {
+  position:absolute;
+  width:170px;
+  height:170px;
+  border:1px solid rgba(146,124,255,.85);
+  background:linear-gradient(135deg,rgba(146,124,255,.25),rgba(67,217,239,.1));
+  box-shadow:inset 0 0 35px rgba(146,124,255,.15),0 0 25px rgba(67,217,239,.1);
+  display:grid;
+  place-items:center;
+  color:var(--cyan);
+  font-size:25px;
+  font-weight:700;
+  backdrop-filter:blur(5px);
+}
+
+.front {transform:translateZ(85px)}
+.back {transform:rotateY(180deg) translateZ(85px)}
+.right {transform:rotateY(90deg) translateZ(85px)}
+.left {transform:rotateY(-90deg) translateZ(85px)}
+.top {transform:rotateX(90deg) translateZ(85px)}
+.bottom {transform:rotateX(-90deg) translateZ(85px)}
+
+.float {
+  position:absolute;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px 16px;
+  font-size:11px;
+  color:var(--cyan);
+  animation:float 4s ease-in-out infinite;
+  z-index:3;
+}
+
+.f1 {top:75px;right:0}
+.f2 {bottom:80px;left:0;animation-delay:1.5s}
+
+@keyframes float {
+  50% {transform:translateY(-15px)}
+}
+
+.section-head {margin-bottom:40px}
+
+.tag {
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--cyan);
+  margin-bottom:15px;
+}
+
+.section-title {
+  font-size:clamp(35px,5vw,51px);
+  letter-spacing:-2px;
+  margin-bottom:16px;
+}
+
+.subtitle {
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.9;
+  max-width:650px;
+}
+
+.grid-2 {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:30px;
+  transition:.35s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:var(--accent);
+  box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.card h3 {font-size:21px;margin-bottom:15px}
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.95;
+}
+
+.info {
+  display:grid;
+  gap:15px;
+  margin-top:20px;
+}
+
+.info-row {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+.info-row span:first-child {color:var(--muted)}
+.info-row span:last-child {text-align:right;font-weight:600}
+
+.edu-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.edu-icon {font-size:32px;margin-bottom:18px}
+.edu-card small {color:var(--cyan);font-size:10px;letter-spacing:2px}
+.edu-card h3 {margin:12px 0}
+
+.skills {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.skill {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:23px 12px;
+  text-align:center;
+  transition:.3s;
+}
+
+.skill:hover {transform:translateY(-5px);border-color:var(--accent)}
+.skill-icon {font-size:28px;margin-bottom:12px}
+.skill h4 {font-size:13px;margin-bottom:7px}
+.skill p {font-size:10px;color:var(--muted)}
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.project-image {
+  height:155px;
+  display:grid;
+  place-items:center;
+  font-size:50px;
+  background:linear-gradient(130deg,rgba(146,124,255,.25),rgba(67,217,239,.08));
+  border-radius:10px;
+  margin-bottom:23px;
+}
+
+.project-card h3 {margin-bottom:12px}
+.project-card p {margin-bottom:15px}
+
+.pill {
+  display:inline-block;
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:20px;
   font-size:10px;
- }
-
+  color:var(--cyan);
+  margin:3px;
 }
 
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important;
- }
+.interest-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
 
+.interest .emoji {font-size:36px;margin-bottom:20px}
+.interest h3 {margin-bottom:10px}
+
+.goal {
+  padding:45px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:linear-gradient(120deg,rgba(146,124,255,.16),rgba(67,217,239,.07));
+}
+
+.goal h3 {font-size:29px;margin-bottom:18px}
+.goal p {font-size:14px;color:var(--muted);line-height:2}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.contact-line {
+  padding:19px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:10px;
+  margin-top:12px;
+}
+
+.contact-line small {display:block;color:var(--muted);margin-bottom:8px}
+.contact-line strong {font-size:13px;overflow-wrap:anywhere}
+
+footer {
+  text-align:center;
+  padding:30px 0;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  position:relative;
+  z-index:1;
+}
+
+footer span {color:var(--accent)}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s;
+}
+
+.reveal.show {opacity:1;transform:translateY(0)}
+
+#top {
+  position:fixed;
+  z-index:90;
+  bottom:25px;
+  right:25px;
+  width:43px;
+  height:43px;
+  border:0;
+  border-radius:50%;
+  color:white;
+  background:linear-gradient(120deg,#8069ed,#398bdc);
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+}
+
+#top.visible {opacity:1;pointer-events:auto}
+
+@media(max-width:850px) {
+  .links {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    background:var(--surface);
+    padding:25px;
+    flex-direction:column;
+  }
+  .links.active {display:flex}
+  .menu {display:block}
+  .hero-grid {grid-template-columns:1fr}
+  .visual {height:390px}
+  .skills {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:560px) {
+  section {padding:78px 0}
+  .hero h1 {letter-spacing:-3px}
+  .visual {height:330px}
+  .scene {transform:scale(.8)}
+  .grid-2,.edu-grid,.project-grid,.contact-grid {grid-template-columns:1fr}
+  .interest-grid {grid-template-columns:1fr 1fr}
+  .goal {padding:27px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
 
 <body>
-
-<div class="background">
- <div class="stars" id="stars"></div>
- <div class="wave"></div>
- <div class="wave two"></div>
-</div>
+<canvas id="space"></canvas>
 
 <header>
- <div class="brand">
-  <img src="20260808_060637.jpg" alt="Jovan" onerror="this.style.display='none'">
-  <div class="logo">CONVERT WITH <span>JOVAN</span></div>
- </div>
- <div class="header-tag">✦ PREMIUM FILE STUDIO</div>
+  <div class="container nav">
+    <a class="logo" href="#home">JOVAN<span>.</span></a>
+
+    <nav class="links" id="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="theme" id="theme" aria-label="Change theme">☼</button>
+      <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+    </div>
+  </div>
 </header>
-
-<section class="hero">
- <div class="badge">✦ ALL-IN-ONE FILE CONVERTER</div>
- <h1>Convert Everything.<br><span class="gradient">One Simple Place.</span></h1>
- <p>Convert, merge, split, compress and manage your documents and images.</p>
-
- <div class="search">
-  <input id="search" placeholder="Search your tools...">
- </div>
-</section>
 
 <main>
 
- <section class="section">
-  <h2>PDF & Document Tools</h2>
-  <p class="section-sub">Professional tools for your documents.</p>
-  <div class="grid" id="pdfGrid"></div>
- </section>
+<!-- HOME -->
 
- <section class="section">
-  <h2>Image Tools</h2>
-  <p class="section-sub">Convert, resize and combine your images.</p>
-  <div class="grid" id="imageGrid"></div>
- </section>
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+  <div class="reveal">
+    <div class="availability">
+      <span class="green-dot"></span>
+      STUDENT · CREATOR · EXPLORER
+    </div>
+
+    <h1>
+      Hello, I'm<br>
+      <span class="gradient">Jovan</span><br>
+      Biswas.
+    </h1>
+
+    <div class="role">
+      Passionate about <span id="typing"></span>
+    </div>
+
+    <p class="hero-desc">
+      A Computer Science and Engineering student at Andhra University,
+      exploring technology, artificial intelligence and creative ideas.
+      I believe in continuous learning, curiosity and building things
+      that make a difference.
+    </p>
+
+    <div class="actions">
+      <a href="#about" class="btn primary">Explore My World ↗</a>
+      <a href="resume.pdf" download class="btn secondary">Download CV ↓</a>
+    </div>
+  </div>
+
+  <div class="visual reveal">
+    <div class="orbit"></div>
+    <div class="orbit second"></div>
+
+    <div class="scene">
+      <div class="cube">
+        <div class="face front">J.</div>
+        <div class="face back">AI</div>
+        <div class="face right">CSE</div>
+        <div class="face left">∞</div>
+        <div class="face top">IDEA</div>
+        <div class="face bottom">CREATE</div>
+      </div>
+    </div>
+
+    <div class="float f1">✦ Always Learning</div>
+    <div class="float f2">⌘ Think · Build · Create</div>
+  </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container reveal">
+
+  <div class="section-head">
+    <div class="tag">01 / ABOUT ME</div>
+    <h2 class="section-title">A little about <span class="gradient">myself.</span></h2>
+    <p class="subtitle">
+      A student with a passion for technology and a creative mind
+      that loves exploring different possibilities.
+    </p>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card">
+      <h3>Who Am I?</h3>
+      <p>
+        I'm Jovan Ponuel Biswas, originally from Bangladesh and
+        currently studying Computer Science and Engineering at
+        Andhra University, Visakhapatnam, India.
+        <br><br>
+        My journey started with a curiosity about science and
+        electronics. Over time, that curiosity developed into
+        an interest in programming, computer science and AI.
+        <br><br>
+        Outside academics, I enjoy music, playing guitar,
+        songwriting, travelling and discovering new places.
+        I like combining logical thinking with creative expression.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Personal Information</h3>
+      <div class="info">
+        <div class="info-row"><span>Full Name</span><span>Jovan Ponuel Biswas</span></div>
+        <div class="info-row"><span>Nationality</span><span>Bangladeshi</span></div>
+        <div class="info-row"><span>Location</span><span>Visakhapatnam, India</span></div>
+        <div class="info-row"><span>University</span><span>Andhra University</span></div>
+        <div class="info-row"><span>Department</span><span>CSE</span></div>
+        <div class="info-row"><span>Academic Year</span><span>2nd Year</span></div>
+        <div class="info-row"><span>Scholarship</span><span>ICCR</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container reveal">
+
+  <div class="section-head">
+    <div class="tag">02 / EDUCATION</div>
+    <h2 class="section-title">My academic <span class="gradient">journey.</span></h2>
+    <p class="subtitle">Every step is an opportunity to learn something new.</p>
+  </div>
+
+  <div class="edu-grid">
+
+    <div class="card edu-card">
+      <div class="edu-icon">🎓</div>
+      <small>2025 – PRESENT</small>
+      <h3>B.Tech Computer Science & Engineering</h3>
+      <p>
+        Andhra University, Visakhapatnam, Andhra Pradesh, India.
+        Currently pursuing my second year of undergraduate studies.
+        Exploring programming, computer systems and emerging technologies.
+      </p>
+    </div>
+
+    <div class="card edu-card">
+      <div class="edu-icon">🌏</div>
+      <small>INTERNATIONAL SCHOLARSHIP</small>
+      <h3>ICCR Scholarship</h3>
+      <p>
+        Studying in India under the Indian Council for Cultural
+        Relations scholarship programme, experiencing a new
+        academic and cultural environment.
+      </p>
+    </div>
+
+    <div class="card edu-card">
+      <div class="edu-icon">📚</div>
+      <small>PRE-UNIVERSITY</small>
+      <h3>Higher Secondary Education</h3>
+      <p>
+        Completed higher secondary education in Bangladesh
+        before beginning my undergraduate journey in India.
+      </p>
+    </div>
+
+    <div class="card edu-card">
+      <div class="edu-icon">🔬</div>
+      <small>EARLY INTEREST</small>
+      <h3>Science & Innovation</h3>
+      <p>
+        Participated in science-related activities and explored
+        electronics through small experimental projects,
+        including school science fair models.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container reveal">
+
+  <div class="section-head">
+    <div class="tag">03 / TECHNOLOGY</div>
+    <h2 class="section-title">What I <span class="gradient">explore.</span></h2>
+    <p class="subtitle">
+      Technologies and subjects I am learning and interested in exploring.
+    </p>
+  </div>
+
+  <div class="skills">
+
+    <div class="skill">
+      <div class="skill-icon">💻</div>
+      <h4>C Programming</h4>
+      <p>Learning</p>
+    </div>
+
+    <div class="skill">
+      <div class="skill-icon">☕</div>
+      <h4>Java</h4>
+      <p>Learning</p>
+    </div>
+
+    <div class="skill">
+      <div class="skill-icon">🌐</div>
+      <h4>HTML & CSS</h4>
+      <p>Exploring</p>
+    </div>
+
+    <div class="skill">
+      <div class="skill-icon">🤖</div>
+      <h4>Artificial Intelligence</h4>
+      <p>Area of Interest</p>
+    </div>
+
+    <div class="skill">
+      <div class="skill-icon">⚙️</div>
+      <h4>Operating Systems</h4>
+      <p>Academic Learning</p>
+    </div>
+
+    <div class="skill">
+      <div class="skill-icon">🧠</div>
+      <h4>Problem Solving</h4>
+      <p>Developing</p>
+    </div>
+
+    <div class="skill">
+      <div class="skill-icon">🐧</div>
+      <h4>Linux</h4>
+      <p>Exploring</p>
+    </div>
+
+    <div class="skill">
+      <div class="skill-icon">🔧</div>
+      <h4>Git & GitHub</h4>
+      <p>Exploring</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container reveal">
+
+  <div class="section-head">
+    <div class="tag">04 / PROJECTS</div>
+    <h2 class="section-title">Ideas into <span class="gradient">reality.</span></h2>
+    <p class="subtitle">
+      A collection of things I have explored and projects
+      I want to develop further.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    <div class="card project-card">
+      <div class="project-image">🎸</div>
+      <h3>Online Guitar Tuner</h3>
+      <p>
+        A web-based guitar tuning project designed to help
+        guitar players tune their instruments using an
+        accessible interface.
+      </p>
+      <span class="pill">HTML</span>
+      <span class="pill">CSS</span>
+      <span class="pill">JavaScript</span>
+    </div>
+
+    <div class="card project-card">
+      <div class="project-image">🎬</div>
+      <h3>Video Converter Website</h3>
+      <p>
+        Exploring a browser-based video conversion experience
+        with a focus on usability, simple controls and
+        convenient downloads.
+      </p>
+      <span class="pill">Web Development</span>
+      <span class="pill">JavaScript</span>
+    </div>
+
+    <div class="card project-card">
+      <div class="project-image">🚗</div>
+      <h3>Science Fair Projects</h3>
+      <p>
+        Earlier explorations included a remote-control car,
+        a fire-resistant car concept and a Li-Fi model
+        developed as science fair projects.
+      </p>
+      <span class="pill">Electronics</span>
+      <span class="pill">Innovation</span>
+    </div>
+
+    <div class="card project-card">
+      <div class="project-image">🌊</div>
+      <h3>AI for Flood Solutions</h3>
+      <p>
+        An area I want to explore in the future:
+        applying artificial intelligence and technology
+        to help address flooding challenges in Bangladesh.
+      </p>
+      <span class="pill">AI</span>
+      <span class="pill">Future Research</span>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- INTERESTS -->
+
+<section id="interests">
+<div class="container reveal">
+
+  <div class="section-head">
+    <div class="tag">05 / BEYOND TECHNOLOGY</div>
+    <h2 class="section-title">More than <span class="gradient">just code.</span></h2>
+    <p class="subtitle">
+      Creativity is an important part of who I am.
+      These are some of the things I enjoy.
+    </p>
+  </div>
+
+  <div class="interest-grid">
+
+    <div class="card interest">
+      <div class="emoji">🎸</div>
+      <h3>Music & Guitar</h3>
+      <p>Learning guitar, composing music and discovering melodies.</p>
+    </div>
+
+    <div class="card interest">
+      <div class="emoji">🎤</div>
+      <h3>Singing</h3>
+      <p>Enjoying musical performances and singing with university friends.</p>
+    </div>
+
+    <div class="card interest">
+      <div class="emoji">✍️</div>
+      <h3>Songwriting</h3>
+      <p>Expressing ideas and emotions through original Bengali songs.</p>
+    </div>
+
+    <div class="card interest">
+      <div class="emoji">🏞️</div>
+      <h3>Travelling</h3>
+      <p>Exploring beautiful destinations and experiencing new cultures.</p>
+    </div>
+
+    <div class="card interest">
+      <div class="emoji">📷</div>
+      <h3>Photography</h3>
+      <p>Capturing natural beauty, landscapes and everyday moments.</p>
+    </div>
+
+    <div class="card interest">
+      <div class="emoji">🔭</div>
+      <h3>Science & Discovery</h3>
+      <p>Exploring new ideas, technology and the world around me.</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CAREER GOALS -->
+
+<section id="goals">
+<div class="container reveal">
+
+  <div class="section-head">
+    <div class="tag">06 / FUTURE VISION</div>
+    <h2 class="section-title">Where I want <span class="gradient">to go.</span></h2>
+  </div>
+
+  <div class="goal">
+    <h3>Technology with a purpose.</h3>
+    <p>
+      My long-term ambition is to grow as a computer science
+      professional, explore artificial intelligence and
+      develop technology that solves real-world problems.
+      <br><br>
+      I am particularly interested in how AI can contribute
+      to addressing environmental challenges, including
+      flood prediction and related problems in Bangladesh.
+      <br><br>
+      I want to keep learning, build meaningful projects,
+      gain practical experience and eventually use my
+      knowledge to contribute to society.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container reveal">
+
+  <div class="section-head">
+    <div class="tag">07 / GET IN TOUCH</div>
+    <h2 class="section-title">Let's connect<span class="gradient">.</span></h2>
+    <p class="subtitle">
+      Interested in technology, creative collaboration
+      or simply exchanging ideas? Feel free to connect.
+    </p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div>
+      <div class="contact-line">
+        <small>EMAIL</small>
+        <strong>YOUR_EMAIL@gmail.com</strong>
+      </div>
+
+      <div class="contact-line">
+        <small>LOCATION</small>
+        <strong>Visakhapatnam, Andhra Pradesh, India</strong>
+      </div>
+
+      <div class="contact-line">
+        <small>UNIVERSITY</small>
+        <strong>Andhra University</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Open to new ideas.</h3>
+      <p>
+        I enjoy meeting people who are passionate about
+        technology, creativity and learning.
+        <br><br>
+        You can find me on GitHub and LinkedIn.
+      </p>
+
+      <div class="actions">
+        <a href="https://github.com/" target="_blank" rel="noopener" class="btn primary">GitHub ↗</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn secondary">LinkedIn ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
 
 </main>
 
 <footer>
- <h2>CONVERT WITH <span class="gradient">JOVAN</span></h2>
- <p>All your document tools in one place.</p>
- <p>Contact: <a href="mailto:JOVANMUGDHO@gmail.com">JOVANMUGDHO@gmail.com</a></p>
- <p>© 2026 JOVAN TOOLS. All Rights Reserved.</p>
+  <div class="container">
+    Designed & built with creativity by <span>Jovan Biswas</span>.
+    <br><br>
+    © <span id="year"></span> Jovan Ponuel Biswas. All rights reserved.
+  </div>
 </footer>
 
-<!-- MODAL -->
-
-<div class="overlay" id="overlay">
-
- <div class="modal">
-
-  <div class="modal-top">
-   <h2 id="toolTitle">Tool</h2>
-   <button class="close" id="closeModal">×</button>
-  </div>
-
-  <p class="description" id="toolDescription"></p>
-
-  <div id="uploadSection">
-
-   <div class="upload" id="uploadArea">
-    <div class="upload-icon">📁</div>
-    <p>Select or upload your files</p>
-    <input type="file" id="files">
-   </div>
-
-   <div class="file-list" id="fileList"></div>
-
-  </div>
-
-  <div class="options" id="options"></div>
-
-  <div id="resultArea"></div>
-
-  <button class="btn" id="process">Process Files</button>
-
-  <div id="status" role="status" aria-live="polite"></div>
-
- </div>
-
-</div>
+<button id="top" aria-label="Back to top">↑</button>
 
 <script>
-'use strict';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+// THEME SWITCH
 
-const $ = id => document.getElementById(id);
+const themeBtn = document.getElementById('theme');
 
-/* STARS */
+themeBtn.addEventListener('click',()=>{
+  document.body.classList.toggle('light');
+  const light = document.body.classList.contains('light');
+  themeBtn.textContent = light ? '☾' : '☼';
+  localStorage.setItem('portfolio-theme',light?'light':'dark');
+});
 
-for(let i=0;i<48;i++){
-
- const star=document.createElement('i');
-
- star.className='star';
- star.style.left=Math.random()*100+'%';
- star.style.top=Math.random()*100+'%';
- star.style.setProperty('--duration',(3+Math.random()*7)+'s');
-
- $('stars').appendChild(star);
-
+if(localStorage.getItem('portfolio-theme')==='light'){
+  document.body.classList.add('light');
+  themeBtn.textContent='☾';
 }
 
-/* TOOLS */
+// MOBILE MENU
 
-const tools=[
+const menu = document.getElementById('menu');
+const links = document.getElementById('links');
 
- {
-  id:'images-pdf',
-  name:'Images to PDF',
-  icon:'🖼️',
-  desc:'Convert multiple image formats into PDF.',
-  cat:'pdf',
-  accept:'image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.svg,.avif,.heic,.heif,.tif,.tiff',
-  multiple:true
- },
+menu.addEventListener('click',()=>{
+  links.classList.toggle('active');
+});
 
- {
-  id:'pdf-images',
-  name:'PDF to Image',
-  icon:'🌄',
-  desc:'Convert PDF pages into JPG or PNG.',
-  cat:'pdf',
-  accept:'.pdf'
- },
+document.querySelectorAll('.links a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    links.classList.remove('active');
+  });
+});
 
- {
-  id:'text-pdf',
-  name:'Text to PDF',
-  icon:'📝',
-  desc:'Write text and convert into PDF.',
-  cat:'pdf',
-  text:true
- },
+// TYPEWRITER
 
- {
-  id:'pdf-text',
-  name:'PDF to Text',
-  icon:'📃',
-  desc:'Extract and copy PDF text.',
-  cat:'pdf',
-  accept:'.pdf'
- },
-
- {
-  id:'word-pdf',
-  name:'Word to PDF',
-  icon:'📄',
-  desc:'Convert DOCX into PDF.',
-  cat:'pdf',
-  accept:'.docx'
- },
-
- {
-  id:'pdf-word',
-  name:'PDF to Word',
-  icon:'📑',
-  desc:'Extract PDF text into DOCX.',
-  cat:'pdf',
-  accept:'.pdf'
- },
-
- {
-  id:'ppt-pdf',
-  name:'PowerPoint to PDF',
-  icon:'📊',
-  desc:'Convert PPTX slide text into PDF.',
-  cat:'pdf',
-  accept:'.pptx'
- },
-
- {
-  id:'pdf-ppt',
-  name:'PDF to PowerPoint',
-  icon:'📽️',
-  desc:'Create editable slides from PDF.',
-  cat:'pdf',
-  accept:'.pdf'
- },
-
- {
-  id:'merge-pdf',
-  name:'Merge PDF',
-  icon:'📚',
-  desc:'Combine multiple PDF files.',
-  cat:'pdf',
-  accept:'.pdf',
-  multiple:true
- },
-
- {
-  id:'split-pdf',
-  name:'Split PDF',
-  icon:'✂️',
-  desc:'Select individual pages to create a new PDF.',
-  cat:'pdf',
-  accept:'.pdf'
- },
-
- {
-  id:'compress-pdf',
-  name:'Compress PDF',
-  icon:'⚡',
-  desc:'Reduce PDF size by optimizing pages.',
-  cat:'pdf',
-  accept:'.pdf'
- },
-
- {
-  id:'merge-images',
-  name:'Merge Images',
-  icon:'🎨',
-  desc:'Combine images into one compact image.',
-  cat:'image',
-  accept:'image/*,.heic,.heif,.tif,.tiff,.avif,.svg',
-  multiple:true
- },
-
- {
-  id:'image-convert',
-  name:'Image Converter',
-  icon:'🔄',
-  desc:'Convert images into JPG, PNG or WEBP.',
-  cat:'image',
-  accept:'image/*,.heic,.heif,.tif,.tiff'
- },
-
- {
-  id:'image-resize',
-  name:'Image Resizer',
-  icon:'📐',
-  desc:'Resize images.',
-  cat:'image',
-  accept:'image/*,.heic,.heif,.tif,.tiff'
- },
-
- {
-  id:'image-compress',
-  name:'Image Compressor',
-  icon:'💎',
-  desc:'Reduce image file size.',
-  cat:'image',
-  accept:'image/*,.heic,.heif,.tif,.tiff'
- }
-
+const words=[
+  'Artificial Intelligence.',
+  'Computer Science.',
+  'Creative Technology.',
+  'Music & Innovation.',
+  'Building New Ideas.'
 ];
 
-let current=null;
-let selectedFiles=[];
-let outputURL=null;
-let pdfPreview=null;
-
-/* CARD RENDERING */
-
-function renderCards(query=''){
-
- $('pdfGrid').innerHTML='';
- $('imageGrid').innerHTML='';
-
- tools.filter(t=>
-  (t.name+' '+t.desc).toLowerCase().includes(query.toLowerCase())
- ).forEach((t,index)=>{
-
-  const card=document.createElement('div');
-
-  card.className='card';
-  card.style.setProperty('--delay',(index*.12)+'s');
-
-  card.innerHTML=`
-   <div class="card-icon">${t.icon}</div>
-   <h3>${t.name}</h3>
-   <p>${t.desc}</p>
-   <span class="card-arrow">↗</span>
-  `;
-
-  card.onclick=()=>openTool(t.id);
-
-  (t.cat==='pdf'?$ ('pdfGrid'):$('imageGrid')).appendChild(card);
-
- });
-
-}
-
-renderCards();
-
-$('search').addEventListener('input',e=>{
- renderCards(e.target.value);
-});
-
-/* COMMON HELPERS */
-
-function status(message){
- $('status').textContent=message;
-}
-
-function formatSize(bytes){
-
- if(bytes<1024)return bytes+' B';
-
- if(bytes<1048576)return (bytes/1024).toFixed(1)+' KB';
-
- return (bytes/1048576).toFixed(2)+' MB';
-
-}
-
-function safeName(name){
- return name.replace(/\.[^/.]+$/,'').replace(/[^\w-]/g,'_');
-}
-
-async function buffer(file){
- return await file.arrayBuffer();
-}
-
-/* FILE MANAGEMENT */
-
-function openTool(id){
-
- current=tools.find(t=>t.id===id);
-
- selectedFiles=[];
- pdfPreview=null;
-
- if(outputURL){
-  URL.revokeObjectURL(outputURL);
-  outputURL=null;
- }
-
- $('toolTitle').textContent=current.name;
- $('toolDescription').textContent=current.desc;
-
- $('fileList').innerHTML='';
- $('options').innerHTML='';
- $('resultArea').innerHTML='';
- $('status').textContent='';
-
- $('process').disabled=false;
- $('process').textContent='Process Files';
-
- $('uploadSection').style.display=current.text?'none':'block';
-
- $('files').value='';
- $('files').accept=current.accept||'';
- $('files').multiple=!!current.multiple;
-
- /* IMAGES TO PDF OPTIONS */
-
- if(id==='images-pdf'){
-
-  $('options').innerHTML=`
-
-   <label class="field full">
-    PDF Page Size
-
-    <select id="pdfPageSize">
-     <option value="a4" selected>A4 (210 × 297 mm)</option>
-     <option value="letter">US Letter (8.5 × 11 inch)</option>
-    </select>
-   </label>
-
-   <label class="field full">
-    Image Placement
-
-    <select id="imagePlacement">
-     <option value="fit">Fit Image (Maintain Ratio)</option>
-     <option value="fill">Fill Page (Crop if needed)</option>
-    </select>
-   </label>
-
-  `;
-
- }
-
- /* PDF TO IMAGE */
-
- if(id==='pdf-images'){
-
-  $('options').innerHTML=`
-
-   <label class="field">Image format
-
-    <select id="imageFormat">
-     <option value="image/jpeg">JPG</option>
-     <option value="image/png">PNG</option>
-    </select>
-
-   </label>
-
-   <label class="field">Resolution
-
-    <select id="resolution">
-     <option value="1.5">Standard</option>
-     <option value="2">High</option>
-     <option value="2.5">Very High</option>
-    </select>
-
-   </label>
-
-  `;
-
- }
-
- /* TEXT TO PDF */
-
- if(id==='text-pdf'){
-
-  $('options').innerHTML=`
-
-   <label class="field full">Write your text
-
-    <textarea id="textInput" placeholder="Start writing here..."></textarea>
-
-   </label>
-
-   <label class="field">Font size
-
-    <select id="fontSize">
-     <option>10</option>
-     <option selected>12</option>
-     <option>14</option>
-     <option>16</option>
-     <option>18</option>
-    </select>
-
-   </label>
-
-  `;
-
- }
-
- /* MERGE IMAGES */
-
- if(id==='merge-images'){
-
-  $('options').innerHTML=`
-
-   <label class="field">Direction
-
-    <select id="direction">
-     <option value="vertical">Vertical</option>
-     <option value="horizontal">Horizontal</option>
-    </select>
-
-   </label>
-
-   <label class="field">Quality
-
-    <select id="mergeQuality">
-     <option value=".65">Compact</option>
-     <option value=".8" selected>Balanced</option>
-     <option value=".92">High</option>
-    </select>
-
-   </label>
-
-  `;
-
- }
-
- /* IMAGE CONVERT / COMPRESS */
-
- if(['image-convert','image-compress'].includes(id)){
-
-  $('options').innerHTML=`
-
-   <label class="field">Output format
-
-    <select id="imageFormat">
-     <option value="image/jpeg">JPG</option>
-     <option value="image/png">PNG</option>
-     <option value="image/webp">WEBP</option>
-    </select>
-
-   </label>
-
-   <label class="field">Quality
-
-    <select id="quality">
-     <option value=".5">50%</option>
-     <option value=".7">70%</option>
-     <option value=".85" selected>85%</option>
-     <option value=".95">95%</option>
-    </select>
-
-   </label>
-
-  `;
-
- }
-
- /* IMAGE RESIZE */
-
- if(id==='image-resize'){
-
-  $('options').innerHTML=`
-
-   <label class="field">Width
-
-    <input type="number" id="width" value="800" min="1" max="12000">
-
-   </label>
-
-   <label class="field">Height
-
-    <input type="number" id="height" value="800" min="1" max="12000">
-
-   </label>
-
-  `;
-
- }
-
- $('overlay').classList.add('active');
-
-}
-
-function closeTool(){
-
- $('overlay').classList.remove('active');
-
-}
-
-$('closeModal').onclick=closeTool;
-
-$('overlay').addEventListener('click',e=>{
-
- if(e.target===$('overlay'))closeTool();
-
-});
-
-document.addEventListener('keydown',e=>{
-
- if(e.key==='Escape')closeTool();
-
-});
-
-/* FILE SELECTION */
-
-$('files').addEventListener('change',e=>{
-
- const incoming=Array.from(e.target.files);
-
- if(current.multiple){
-
-  selectedFiles.push(...incoming);
-
- }else{
-
-  selectedFiles=incoming.slice(0,1);
-
- }
-
- renderFileList();
-
- e.target.value='';
-
-});
-
-/* UNIVERSAL IMAGE DECODER */
-
-async function decodeImage(file){
-
- const name=file.name.toLowerCase();
- const type=(file.type||'').toLowerCase();
-
- /* HEIC / HEIF */
-
- if(/\.(heic|heif)$/.test(name)||type.includes('heic')||type.includes('heif')){
-
-  if(typeof window.heic2any!=='function'){
-
-   throw new Error('HEIC decoder could not load. Check internet connection.');
-
+let wordIndex=0;
+let charIndex=0;
+let deleting=false;
+
+function type(){
+  const current=words[wordIndex];
+  const target=document.getElementById('typing');
+
+  target.textContent=current.substring(0,charIndex);
+
+  if(!deleting && charIndex<current.length){
+    charIndex++;
+    setTimeout(type,85);
+  }else if(deleting && charIndex>0){
+    charIndex--;
+    setTimeout(type,40);
+  }else{
+    deleting=!deleting;
+    if(!deleting){
+      wordIndex=(wordIndex+1)%words.length;
+    }
+    setTimeout(type,700);
   }
+}
 
-  const converted=await window.heic2any({
+type();
 
-   blob:file,
-   toType:'image/png',
-   quality:1
+// SCROLL REVEAL
 
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  observer.observe(el);
+});
+
+// BACK TO TOP
+
+const topBtn=document.getElementById('top');
+
+window.addEventListener('scroll',()=>{
+  topBtn.classList.toggle('visible',window.scrollY>400);
+});
+
+topBtn.addEventListener('click',()=>{
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// CURRENT YEAR
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// THREE.JS BACKGROUND
+
+if(window.THREE){
+
+  const canvas=document.getElementById('space');
+
+  const scene=new THREE.Scene();
+
+  const camera=new THREE.PerspectiveCamera(
+    65,
+    window.innerWidth/window.innerHeight,
+    .1,
+    1000
+  );
+
+  camera.position.z=65;
+
+  const renderer=new THREE.WebGLRenderer({
+    canvas:canvas,
+    alpha:true,
+    antialias:true
   });
 
-  const blob=Array.isArray(converted)?converted[0]:converted;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
 
-  return decodeImage(blob);
+  const geometry=new THREE.BufferGeometry();
+  const count=1000;
+  const positions=new Float32Array(count*3);
 
- }
+  for(let i=0;i<count*3;i++){
+    positions[i]=(Math.random()-.5)*150;
+  }
 
- /* TIFF */
+  geometry.setAttribute(
+    'position',
+    new THREE.BufferAttribute(positions,3)
+  );
 
- if(/\.(tif|tiff)$/.test(name)||type.includes('tiff')){
+  const material=new THREE.PointsMaterial({
+    color:0x8b7cff,
+    size:.13,
+    transparent:true,
+    opacity:.8
+  });
 
-  if(!window.UTIF)throw new Error('TIFF decoder not loaded.');
+  const stars=new THREE.Points(geometry,material);
+  scene.add(stars);
 
-  const data=new Uint8Array(await file.arrayBuffer());
+  const group=new THREE.Group();
+  scene.add(group);
 
-  const ifds=window.UTIF.decode(data);
+  const sphereGeometry=new THREE.IcosahedronGeometry(12,1);
 
-  if(!ifds.length)throw new Error('Invalid TIFF image.');
+  const sphereMaterial=new THREE.MeshBasicMaterial({
+    color:0x927cff,
+    wireframe:true,
+    transparent:true,
+    opacity:.08
+  });
 
-  window.UTIF.decodeImage(data,ifds[0]);
+  const sphere=new THREE.Mesh(sphereGeometry,sphereMaterial);
+  group.add(sphere);
 
-  const rgba=window.UTIF.toRGBA8(ifds[0]);
+  function animate(){
+    requestAnimationFrame(animate);
 
-  const canvas=document.createElement('canvas');
+    stars.rotation.y+=.00025;
+    stars.rotation.x+=.0001;
 
-  canvas.width=ifds[0].width;
-  canvas.height=ifds[0].height;
+    group.rotation.y+=.001;
+    group.rotation.x+=.0005;
 
-  const ctx=canvas.getContext('2d');
+    renderer.render(scene,camera);
+  }
 
-  const imageData=ctx.createImageData(canvas.width,canvas.height);
+  animate();
 
-  imageData.data.set(rgba);
-
-  ctx.putImageData(imageData,0,0);
-
-  return canvas;
-
- }
-
- /* NORMAL IMAGE */
-
- return new Promise((resolve,reject)=>{
-
-  const url=URL.createObjectURL(file);
-
-  const img=new Image();
-
-  img.onload=()=>{
-
-   URL.revokeObjectURL(url);
-   resolve(img);
-
-  };
-
-  img.onerror=()=>{
-
-   URL.revokeObjectURL(url);
-
-   reject(new Error(
-    file.name+' could not be decoded. This format may not be supported by your browser.'
-   ));
-
-  };
-
-  img.src=url;
-
- });
-
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
 }
-
-async function loadImage(file){
-
- const image=await decodeImage(file);
-
- if(image instanceof HTMLCanvasElement)return image;
-
- const canvas=document.createElement('canvas');
-
- canvas.width=image.naturalWidth;
- canvas.height=image.naturalHeight;
-
- const ctx=canvas.getContext('2d');
-
- ctx.drawImage(image,0,0);
-
- return canvas;
-
-}
-
-/* REAL THUMBNAIL GENERATOR */
-
-async function createFileThumbnail(file){
-
- const name=file.name.toLowerCase();
-
- /* PDF FIRST PAGE PREVIEW */
-
- if(name.endsWith('.pdf')){
-
-  const pdf=await pdfjsLib.getDocument({
-
-   data:new Uint8Array(await file.arrayBuffer())
-
-  }).promise;
-
-  const page=await pdf.getPage(1);
-
-  const viewport=page.getViewport({scale:.35});
-
-  const canvas=document.createElement('canvas');
-
-  canvas.width=viewport.width;
-  canvas.height=viewport.height;
-
-  await page.render({
-
-   canvasContext:canvas.getContext('2d'),
-   viewport
-
-  }).promise;
-
-  const src=canvas.toDataURL('image/jpeg',.75);
-
-  canvas.width=0;
-  canvas.height=0;
-
-  return {src,pdf:true};
-
- }
-
- /* ACTUAL IMAGE PREVIEW */
-
- const canvas=await loadImage(file);
-
- const thumb=document.createElement('canvas');
-
- const max=140;
-
- const scale=Math.min(
-  max/canvas.width,
-  max/canvas.height,
-  1
- );
-
- thumb.width=Math.max(1,Math.round(canvas.width*scale));
- thumb.height=Math.max(1,Math.round(canvas.height*scale));
-
- thumb.getContext('2d').drawImage(
-  canvas,0,0,thumb.width,thumb.height
- );
-
- const src=thumb.toDataURL('image/jpeg',.75);
-
- canvas.width=0;
- canvas.height=0;
-
- return {src,pdf:false};
-
-}
-
-/* UPDATED FILE LIST WITH REAL PREVIEWS */
-
-function renderFileList(){
-
- const list=$('fileList');
-
- list.innerHTML='';
-
- selectedFiles.forEach((file,index)=>{
-
-  const item=document.createElement('div');
-
-  item.className='file-item';
-
-  const thumb=document.createElement('img');
-
-  thumb.className='file-thumb';
-  thumb.alt='File preview';
-
-  thumb.src='data:image/svg+xml;charset=UTF-8,'+
-   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#14213d"/><circle cx="50" cy="50" r="12" fill="none" stroke="#6c9bff" stroke-width="4"/><path d="M50 30v20l14 10" stroke="#6c9bff" stroke-width="4" fill="none"/></svg>'
-   );
-
-  const details=document.createElement('div');
-
-  details.className='file-details';
-
-  const title=document.createElement('strong');
-
-  title.textContent=file.name;
-
-  const size=document.createElement('small');
-
-  size.textContent=formatSize(file.size);
-
-  const remove=document.createElement('button');
-
-  remove.textContent='Remove';
-
-  remove.onclick=()=>{
-
-   selectedFiles.splice(index,1);
-
-   renderFileList();
-
-  };
-
-  details.append(title,size);
-
-  item.append(thumb,details,remove);
-
-  list.appendChild(item);
-
-  /* LOAD ACTUAL PREVIEW */
-
-  createFileThumbnail(file)
-
-   .then(result=>{
-
-    if(!item.isConnected)return;
-
-    thumb.src=result.src;
-
-    if(result.pdf){
-
-     thumb.classList.add('pdf-thumb');
-
-    }
-
-   })
-
-   .catch(error=>{
-
-    console.error('Preview error:',error);
-
-    size.textContent=formatSize(file.size)+' · Preview unavailable';
-
-   });
-
- });
-
-}
-
-/* DRAG AND DROP */
-
-const area=$('uploadArea');
-
-['dragenter','dragover'].forEach(event=>{
-
- area.addEventListener(event,e=>{
-
-  e.preventDefault();
-
-  area.classList.add('drag');
-
- });
-
-});
-
-['dragleave','drop'].forEach(event=>{
-
- area.addEventListener(event,e=>{
-
-  e.preventDefault();
-
-  area.classList.remove('drag');
-
- });
-
-});
-
-area.addEventListener('drop',e=>{
-
- if(!current)return;
-
- const incoming=Array.from(e.dataTransfer.files);
-
- if(current.multiple){
-
-  selectedFiles.push(...incoming);
-
- }else{
-
-  selectedFiles=incoming.slice(0,1);
-
- }
-
- renderFileList();
-
-});
-
-/* CANVAS HELPERS */
-
-function canvasBlob(canvas,type,quality){
-
- return new Promise((resolve,reject)=>{
-
-  canvas.toBlob(blob=>{
-
-   blob?resolve(blob):reject(new Error('Image encoding failed.'));
-
-  },type,quality);
-
- });
-
-}
-
-function ext(type){
-
- return type==='image/png'?'png':
- type==='image/webp'?'webp':'jpg';
-
-}
-
-async function pdfText(pdf){
-
- const result=[];
-
- for(let i=1;i<=pdf.numPages;i++){
-
-  const page=await pdf.getPage(i);
-
-  const content=await page.getTextContent();
-
-  result.push(content.items.map(x=>x.str).join(' '));
-
- }
-
- return result;
-
-}
-
-/* DOWNLOAD */
-
-function download(blob,name){
-
- if(outputURL){
-
-  URL.revokeObjectURL(outputURL);
-
- }
-
- outputURL=URL.createObjectURL(blob);
-
- const box=document.createElement('div');
-
- box.className='result-info';
-
- box.textContent='✓ Ready: '+name+' ('+formatSize(blob.size)+')';
-
- const button=document.createElement('button');
-
- button.className='btn secondary';
-
- button.textContent='↓ Download '+name;
-
- button.onclick=()=>{
-
-  const a=document.createElement('a');
-
-  a.href=outputURL;
-  a.download=name;
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
- };
-
- $('resultArea').replaceChildren(box,button);
-
- status('Completed. Your file is ready.');
-
-}
-
-/* SPLIT PDF PREVIEW */
-
-async function previewSplit(file){
-
- status('Loading PDF pages...');
-
- const pdf=await pdfjsLib.getDocument({
-
-  data:new Uint8Array(await buffer(file))
-
- }).promise;
-
- pdfPreview=pdf;
-
- $('resultArea').innerHTML=`
-
-  <div class="result-info">Select pages for your new PDF.</div>
-
-  <button class="btn secondary" style="margin-top:5px" id="selectAll">Select All</button>
-
-  <button class="btn secondary" style="margin-top:8px" id="selectNone">Clear All</button>
-
-  <div class="page-grid" id="pageGrid"></div>
-
- `;
-
- const grid=$('pageGrid');
-
- for(let i=1;i<=pdf.numPages;i++){
-
-  status('Preparing page '+i+' / '+pdf.numPages);
-
-  const page=await pdf.getPage(i);
-
-  const viewport=page.getViewport({scale:.55});
-
-  const canvas=document.createElement('canvas');
-
-  canvas.width=viewport.width;
-  canvas.height=viewport.height;
-
-  await page.render({
-
-   canvasContext:canvas.getContext('2d'),
-   viewport
-
-  }).promise;
-
-  const card=document.createElement('div');
-
-  card.className='page-card';
-
-  const label=document.createElement('label');
-
-  const check=document.createElement('input');
-
-  check.type='checkbox';
-  check.checked=true;
-  check.dataset.page=i;
-
-  const text=document.createElement('span');
-
-  text.textContent='Page '+i;
-
-  label.append(check,text);
-
-  card.append(canvas,label);
-
-  grid.appendChild(card);
-
- }
-
- $('selectAll').onclick=()=>{
-
-  grid.querySelectorAll('input').forEach(x=>x.checked=true);
-
- };
-
- $('selectNone').onclick=()=>{
-
-  grid.querySelectorAll('input').forEach(x=>x.checked=false);
-
- };
-
- status(pdf.numPages+' pages loaded.');
-
-}
-
-/* MAIN PROCESSING */
-
-$('process').onclick=async()=>{
-
- const btn=$('process');
-
- btn.disabled=true;
- btn.textContent='Processing...';
-
- $('resultArea').innerHTML='';
-
- try{
-
-  const id=current.id;
-
-  const files=selectedFiles;
-
-  let blob,name;
-
-  if(!current.text&&!files.length){
-
-   throw new Error('Please select your file first.');
-
-  }
-
-  /* IMAGES TO PDF */
-
-  if(id==='images-pdf'){
-
-   if(!window.PDFLib){
-
-    throw new Error('PDF-Lib could not load.');
-
-   }
-
-   const {PDFDocument}=window.PDFLib;
-
-   const pdf=await PDFDocument.create();
-
-   /* PAGE SIZE */
-
-   const pageSize=$('pdfPageSize').value;
-
-   const pageWidth=pageSize==='letter'?612:595.28;
-
-   const pageHeight=pageSize==='letter'?792:841.89;
-
-   const margin=28;
-
-   const placement=$('imagePlacement').value;
-
-   for(let i=0;i<files.length;i++){
-
-    status('Processing image '+(i+1)+' / '+files.length);
-
-    const canvas=await loadImage(files[i]);
-
-    if(!canvas.width||!canvas.height){
-
-     throw new Error('Invalid image: '+files[i].name);
-
-    }
-
-    const jpgBlob=await canvasBlob(canvas,'image/jpeg',.94);
-
-    const jpgBytes=new Uint8Array(await jpgBlob.arrayBuffer());
-
-    const embeddedImage=await pdf.embedJpg(jpgBytes);
-
-    const page=pdf.addPage([pageWidth,pageHeight]);
-
-    const availableWidth=pageWidth-margin*2;
-
-    const availableHeight=pageHeight-margin*2;
-
-    const scale=placement==='fill'
-
-     ?Math.max(
-       availableWidth/embeddedImage.width,
-       availableHeight/embeddedImage.height
-      )
-
-     :Math.min(
-       availableWidth/embeddedImage.width,
-       availableHeight/embeddedImage.height
-      );
-
-    const drawWidth=embeddedImage.width*scale;
-
-    const drawHeight=embeddedImage.height*scale;
-
-    const x=(pageWidth-drawWidth)/2;
-
-    const y=(pageHeight-drawHeight)/2;
-
-    page.drawImage(embeddedImage,{
-
-     x,
-     y,
-     width:drawWidth,
-     height:drawHeight
-
-    });
-
-    canvas.width=0;
-    canvas.height=0;
-
-   }
-
-   status('Generating PDF...');
-
-   const pdfBytes=await pdf.save();
-
-   blob=new Blob([pdfBytes],{
-
-    type:'application/pdf'
-
-   });
-
-   name='images-to-pdf.pdf';
-
-   download(blob,name);
-
-  }
-
-  /* PDF TO IMAGE */
-
-  else if(id==='pdf-images'){
-
-   const pdf=await pdfjsLib.getDocument({
-
-    data:new Uint8Array(await buffer(files[0]))
-
-   }).promise;
-
-   const zip=new JSZip();
-
-   const type=$('imageFormat').value;
-
-   const scale=Number($('resolution').value);
-
-   for(let i=1;i<=pdf.numPages;i++){
-
-    status('Converting page '+i+' / '+pdf.numPages);
-
-    const page=await pdf.getPage(i);
-
-    const viewport=page.getViewport({scale});
-
-    const canvas=document.createElement('canvas');
-
-    canvas.width=viewport.width;
-    canvas.height=viewport.height;
-
-    await page.render({
-
-     canvasContext:canvas.getContext('2d'),
-     viewport
-
-    }).promise;
-
-    zip.file(
-
-     'page-'+i+'.'+ext(type),
-
-     await canvasBlob(canvas,type,.92)
-
-    );
-
-    canvas.width=0;
-    canvas.height=0;
-
-   }
-
-   blob=await zip.generateAsync({type:'blob'});
-
-   name='pdf-images.zip';
-
-   download(blob,name);
-
-  }
-
-  /* TEXT TO PDF */
-
-  else if(id==='text-pdf'){
-
-   const text=$('textInput').value;
-
-   if(!text.trim()){
-
-    throw new Error('Write some text first.');
-
-   }
-
-   const {jsPDF}=window.jspdf;
-
-   const doc=new jsPDF();
-
-   const size=Number($('fontSize').value);
-
-   doc.setFontSize(size);
-
-   const lines=doc.splitTextToSize(text,175);
-
-   let y=18;
-
-   for(const line of lines){
-
-    if(y>280){
-
-     doc.addPage();
-     y=18;
-
-    }
-
-    doc.text(line,17,y);
-
-    y+=size*.55;
-
-   }
-
-   blob=doc.output('blob');
-
-   name='text-document.pdf';
-
-   download(blob,name);
-
-  }
-
-  /* PDF TO TEXT */
-
-  else if(id==='pdf-text'){
-
-   const pdf=await pdfjsLib.getDocument({
-
-    data:new Uint8Array(await buffer(files[0]))
-
-   }).promise;
-
-   const pages=await pdfText(pdf);
-
-   const text=pages.map((p,i)=>
-
-    '--- PAGE '+(i+1)+' ---\n'+p
-
-   ).join('\n\n');
-
-   const info=document.createElement('div');
-
-   info.className='result-info';
-
-   info.textContent='✓ Text extracted. Copy it below.';
-
-   const textarea=document.createElement('textarea');
-
-   textarea.className='result-box';
-
-   textarea.value=text;
-
-   const copy=document.createElement('button');
-
-   copy.className='btn secondary';
-
-   copy.textContent='Copy All Text';
-
-   copy.onclick=async()=>{
-
-    try{
-
-     await navigator.clipboard.writeText(textarea.value);
-
-     status('Text copied successfully.');
-
-    }catch(e){
-
-     textarea.select();
-
-     document.execCommand('copy');
-
-     status('Text selected for copying.');
-
-    }
-
-   };
-
-   $('resultArea').replaceChildren(info,textarea,copy);
-
-   status('Text extraction completed.');
-
-  }
-
-  /* MERGE PDF */
-
-  else if(id==='merge-pdf'){
-
-   if(files.length<2){
-
-    throw new Error('Select at least two PDF files.');
-
-   }
-
-   const merged=await PDFLib.PDFDocument.create();
-
-   for(let i=0;i<files.length;i++){
-
-    status('Merging PDF '+(i+1)+' / '+files.length);
-
-    const source=await PDFLib.PDFDocument.load(
-
-     await buffer(files[i])
-
-    );
-
-    const pages=await merged.copyPages(
-
-     source,
-     source.getPageIndices()
-
-    );
-
-    pages.forEach(p=>merged.addPage(p));
-
-   }
-
-   blob=new Blob([await merged.save()],{
-
-    type:'application/pdf'
-
-   });
-
-   name='merged-pdf.pdf';
-
-   download(blob,name);
-
-  }
-
-  /* SPLIT PDF */
-
-  else if(id==='split-pdf'){
-
-   if(!pdfPreview){
-
-    await previewSplit(files[0]);
-
-    throw new Error('Select the required pages and press Process Files again.');
-
-   }
-
-   const pdf=await PDFLib.PDFDocument.load(
-
-    await buffer(files[0])
-
-   );
-
-   const checks=$('pageGrid').querySelectorAll('input:checked');
-
-   const indexes=Array.from(checks).map(
-
-    x=>Number(x.dataset.page)-1
-
-   );
-
-   if(!indexes.length){
-
-    throw new Error('Select at least one page.');
-
-   }
-
-   const output=await PDFLib.PDFDocument.create();
-
-   const pages=await output.copyPages(pdf,indexes);
-
-   pages.forEach(p=>output.addPage(p));
-
-   blob=new Blob([await output.save()],{
-
-    type:'application/pdf'
-
-   });
-
-   name='selected-pages.pdf';
-
-   download(blob,name);
-
-  }
-
-  /* COMPRESS PDF */
-
-  else if(id==='compress-pdf'){
-
-   const pdf=await pdfjsLib.getDocument({
-
-    data:new Uint8Array(await buffer(files[0]))
-
-   }).promise;
-
-   const {jsPDF}=window.jspdf;
-
-   const doc=new jsPDF({
-
-    unit:'pt',
-    compress:true
-
-   });
-
-   for(let i=1;i<=pdf.numPages;i++){
-
-    status('Optimizing page '+i+' / '+pdf.numPages);
-
-    const page=await pdf.getPage(i);
-
-    const viewport=page.getViewport({scale:1.15});
-
-    const canvas=document.createElement('canvas');
-
-    canvas.width=viewport.width;
-    canvas.height=viewport.height;
-
-    await page.render({
-
-     canvasContext:canvas.getContext('2d'),
-     viewport
-
-    }).promise;
-
-    const jpg=canvas.toDataURL('image/jpeg',.62);
-
-    if(i>1){
-
-     doc.addPage([viewport.width,viewport.height]);
-
-    }else{
-
-     doc.internal.pageSize.setSize(
-
-      viewport.width,
-      viewport.height
-
-     );
-
-    }
-
-    doc.addImage(
-
-     jpg,
-     'JPEG',
-     0,
-     0,
-     viewport.width,
-     viewport.height
-
-    );
-
-    canvas.width=0;
-    canvas.height=0;
-
-   }
-
-   blob=doc.output('blob');
-
-   name='compressed.pdf';
-
-   download(blob,name);
-
-   status('Optimized PDF ready. Pages are rasterized, so selectable text may not remain.');
-
-  }
-
-  /* WORD TO PDF */
-
-  else if(id==='word-pdf'){
-
-   const data=await mammoth.extractRawText({
-
-    arrayBuffer:await buffer(files[0])
-
-   });
-
-   const {jsPDF}=window.jspdf;
-
-   const doc=new jsPDF();
-
-   const lines=doc.splitTextToSize(data.value,175);
-
-   let y=18;
-
-   doc.setFontSize(11);
-
-   for(const line of lines){
-
-    if(y>280){
-
-     doc.addPage();
-     y=18;
-
-    }
-
-    doc.text(line,17,y);
-
-    y+=6;
-
-   }
-
-   blob=doc.output('blob');
-
-   name=safeName(files[0].name)+'.pdf';
-
-   download(blob,name);
-
-  }
-
-  /* PDF TO WORD */
-
-  else if(id==='pdf-word'){
-
-   const pdf=await pdfjsLib.getDocument({
-
-    data:new Uint8Array(await buffer(files[0]))
-
-   }).promise;
-
-   const pages=await pdfText(pdf);
-
-   const paragraphs=pages.map(text=>
-
-    new docx.Paragraph({
-
-     children:[new docx.TextRun(text)]
-
-    })
-
-   );
-
-   const document=new docx.Document({
-
-    sections:[{
-
-     children:paragraphs
-
-    }]
-
-   });
-
-   blob=await docx.Packer.toBlob(document);
-
-   name='converted-document.docx';
-
-   download(blob,name);
-
-  }
-
-  /* POWERPOINT TO PDF */
-
-  else if(id==='ppt-pdf'){
-
-   const zip=await JSZip.loadAsync(
-
-    await buffer(files[0])
-
-   );
-
-   const slides=Object.keys(zip.files)
-
-    .filter(x=>/^ppt\/slides\/slide\d+\.xml$/.test(x))
-
-    .sort((a,b)=>
-
-     Number(a.match(/slide(\d+)/)[1])-
-
-     Number(b.match(/slide(\d+)/)[1])
-
-    );
-
-   if(!slides.length){
-
-    throw new Error('No slides found.');
-
-   }
-
-   const {jsPDF}=window.jspdf;
-
-   const doc=new jsPDF();
-
-   for(let i=0;i<slides.length;i++){
-
-    const xml=await zip.file(slides[i]).async('text');
-
-    const parsed=new DOMParser().parseFromString(
-
-     xml,
-     'text/xml'
-
-    );
-
-    const text=Array.from(
-
-     parsed.getElementsByTagName('a:t')
-
-    ).map(x=>x.textContent).join(' ');
-
-    if(i>0)doc.addPage();
-
-    const lines=doc.splitTextToSize(text||' ',175);
-
-    let y=25;
-
-    lines.forEach(line=>{
-
-     if(y>280){
-
-      doc.addPage();
-      y=20;
-
-     }
-
-     doc.text(line,17,y);
-
-     y+=7;
-
-    });
-
-   }
-
-   blob=doc.output('blob');
-
-   name='presentation.pdf';
-
-   download(blob,name);
-
-  }
-
-  /* PDF TO POWERPOINT */
-
-  else if(id==='pdf-ppt'){
-
-   const pdf=await pdfjsLib.getDocument({
-
-    data:new Uint8Array(await buffer(files[0]))
-
-   }).promise;
-
-   const pages=await pdfText(pdf);
-
-   const pptx=new pptxgen();
-
-   pptx.layout='LAYOUT_WIDE';
-
-   pages.forEach((text,i)=>{
-
-    const slide=pptx.addSlide();
-
-    slide.addText('Page '+(i+1),{
-
-     x:.5,
-     y:.25,
-     w:12,
-     h:.4,
-     fontSize:17,
-     bold:true,
-     color:'2879FF'
-
-    });
-
-    slide.addText(text,{
-
-     x:.6,
-     y:.9,
-     w:12,
-     h:6.1,
-     fontSize:12,
-     color:'202020',
-     fit:'shrink'
-
-    });
-
-   });
-
-   blob=await pptx.write({outputType:'blob'});
-
-   name='converted-presentation.pptx';
-
-   download(blob,name);
-
-  }
-
-  /* MERGE IMAGES */
-
-  else if(id==='merge-images'){
-
-   if(files.length<2){
-
-    throw new Error('Select at least two images.');
-
-   }
-
-   const images=[];
-
-   for(let i=0;i<files.length;i++){
-
-    status('Decoding image '+(i+1)+' / '+files.length);
-
-    images.push(await loadImage(files[i]));
-
-   }
-
-   const direction=$('direction').value;
-
-   const quality=Number($('mergeQuality').value);
-
-   const maxWidth=1400;
-   const maxHeight=1800;
-   const gap=8;
-
-   const naturalWidth=direction==='vertical'
-
-    ?Math.max(...images.map(x=>x.width))
-
-    :images.reduce((s,x)=>s+x.width,0)+gap*(images.length-1);
-
-   const naturalHeight=direction==='vertical'
-
-    ?images.reduce((s,x)=>s+x.height,0)+gap*(images.length-1)
-
-    :Math.max(...images.map(x=>x.height));
-
-   const scale=Math.min(
-
-    1,
-    maxWidth/naturalWidth,
-    maxHeight/naturalHeight
-
-   );
-
-   const canvas=document.createElement('canvas');
-
-   canvas.width=Math.max(1,Math.round(naturalWidth*scale));
-
-   canvas.height=Math.max(1,Math.round(naturalHeight*scale));
-
-   const ctx=canvas.getContext('2d');
-
-   ctx.fillStyle='white';
-
-   ctx.fillRect(0,0,canvas.width,canvas.height);
-
-   let offset=0;
-
-   images.forEach(img=>{
-
-    const w=img.width*scale;
-    const h=img.height*scale;
-    const g=gap*scale;
-
-    if(direction==='vertical'){
-
-     ctx.drawImage(img,(canvas.width-w)/2,offset,w,h);
-
-     offset+=h+g;
-
-    }else{
-
-     ctx.drawImage(img,offset,(canvas.height-h)/2,w,h);
-
-     offset+=w+g;
-
-    }
-
-   });
-
-   blob=await canvasBlob(canvas,'image/jpeg',quality);
-
-   name='merged-image.jpg';
-
-   download(blob,name);
-
-   canvas.width=0;
-   canvas.height=0;
-
-  }
-
-  /* IMAGE CONVERT / RESIZE / COMPRESS */
-
-  else if([
-
-   'image-convert',
-   'image-compress',
-   'image-resize'
-
-  ].includes(id)){
-
-   const img=await loadImage(files[0]);
-
-   const canvas=document.createElement('canvas');
-
-   let w=img.width;
-   let h=img.height;
-
-   if(id==='image-resize'){
-
-    w=Number($('width').value);
-    h=Number($('height').value);
-
-    if(!Number.isInteger(w)||!Number.isInteger(h)||
-
-       w<1||h<1||w>12000||h>12000){
-
-     throw new Error('Enter valid dimensions.');
-
-    }
-
-   }
-
-   canvas.width=w;
-   canvas.height=h;
-
-   const ctx=canvas.getContext('2d');
-
-   const type=$('imageFormat')?.value||'image/jpeg';
-
-   if(type==='image/jpeg'){
-
-    ctx.fillStyle='white';
-
-    ctx.fillRect(0,0,w,h);
-
-   }
-
-   ctx.drawImage(img,0,0,w,h);
-
-   const quality=Number($('quality')?.value||'.85');
-
-   blob=await canvasBlob(canvas,type,quality);
-
-   name=safeName(files[0].name)+'.'+ext(type);
-
-   download(blob,name);
-
-   canvas.width=0;
-   canvas.height=0;
-
-  }
-
- }catch(error){
-
-  console.error(error);
-
-  status('✕ '+(error.message||'Something went wrong.'));
-
- }finally{
-
-  btn.disabled=false;
-
-  btn.textContent='Process Files';
-
- }
-
-};
 
 </script>
 
