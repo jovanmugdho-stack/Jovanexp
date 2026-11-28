@@ -4,1223 +4,1274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Jovan Ponuel Biswas | CSE Student, Technology Enthusiast and Creative Explorer">
-<title>Jovan Biswas | Personal Portfolio</title>
+<meta name="theme-color" content="#070b19">
+<title>JOVAN TOOLS | Premium File Studio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Conversion Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <style>
-:root {
-  --bg:#090d1a;
-  --surface:#11182a;
-  --surface2:#172139;
-  --text:#f3f5ff;
-  --muted:#9ca9c1;
-  --accent:#927cff;
-  --cyan:#43d9ef;
-  --border:rgba(255,255,255,.09);
-  --nav:rgba(9,13,26,.78);
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+--bg:#070b19;
+--panel:#111a30;
+--blue:#347cff;
+--purple:#8546ff;
+--text:#f4f6ff;
+--muted:#9ba9c5;
 }
 
-body.light {
-  --bg:#f5f6fb;
-  --surface:#ffffff;
-  --surface2:#edf0fa;
-  --text:#192139;
-  --muted:#65718a;
-  --accent:#705be8;
-  --cyan:#078da9;
-  --border:rgba(30,40,80,.12);
-  --nav:rgba(245,246,251,.82);
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Inter,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+overflow-x:hidden;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+/* Animated background */
+.background{
+position:fixed;
+inset:0;
+z-index:-2;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 20% 20%,#142b57 0%,transparent 45%),
+radial-gradient(ellipse at 85% 65%,#29154c 0%,transparent 40%),
+#070b19;
 }
 
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  overflow-x:hidden;
-  transition:background .35s,color .35s;
+.wave{
+position:absolute;
+width:200%;
+height:320px;
+left:-50%;
+bottom:5%;
+border-radius:45%;
+border:2px solid rgba(64,132,255,.13);
+background:linear-gradient(90deg,transparent,rgba(55,112,255,.07),rgba(151,72,255,.08),transparent);
+filter:blur(2px);
+animation:wave 14s linear infinite;
 }
 
-a {text-decoration:none;color:inherit}
-button {font:inherit;cursor:pointer}
-
-#space {
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
+.wave.two{
+bottom:10%;
+animation-duration:20s;
+opacity:.6;
+transform:rotate(8deg);
 }
 
-.container {
-  width:min(1160px,90%);
-  margin:auto;
+@keyframes wave{
+from{transform:rotate(0deg) translateX(0)}
+to{transform:rotate(360deg) translateX(0)}
 }
 
-header {
-  position:fixed;
-  z-index:100;
-  width:100%;
-  top:0;
-  border-bottom:1px solid var(--border);
-  background:var(--nav);
-  backdrop-filter:blur(20px);
+.stars{
+position:absolute;
+inset:0;
 }
 
-.nav {
-  height:76px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+.star{
+position:absolute;
+width:4px;
+height:4px;
+background:#a8caff;
+border-radius:50%;
+box-shadow:0 0 10px #579aff,0 0 20px #6d64ff;
+animation:floatStar var(--duration) ease-in-out infinite alternate;
 }
 
-.logo {
-  font-family:'Space Grotesk';
-  font-weight:700;
-  font-size:25px;
-  letter-spacing:-1.5px;
+@keyframes floatStar{
+0%{transform:translate3d(0,0,0) scale(.6);opacity:.2}
+50%{opacity:1}
+100%{transform:translate3d(var(--move),-100px,20px) scale(1.7);opacity:.8}
 }
 
-.logo span {color:var(--accent)}
-
-.links {
-  display:flex;
-  align-items:center;
-  gap:25px;
+/* Header */
+header{
+height:85px;
+padding:0 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid rgba(255,255,255,.08);
+background:rgba(7,11,25,.75);
+backdrop-filter:blur(20px);
+position:sticky;
+top:0;
+z-index:10;
 }
 
-.links a {
-  color:var(--muted);
-  font-size:12px;
-  transition:.3s;
+.logo{
+font-size:28px;
+font-weight:900;
+letter-spacing:-1.5px;
 }
 
-.links a:hover {color:var(--cyan)}
-
-.nav-right {
-  display:flex;
-  align-items:center;
-  gap:12px;
+.logo span{
+background:linear-gradient(90deg,#4b9dff,#9a62ff);
+-webkit-background-clip:text;
+color:transparent;
 }
 
-.theme,.menu {
-  width:39px;
-  height:39px;
-  border-radius:50%;
-  background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--border);
+.header-tag{
+border:1px solid rgba(116,151,255,.3);
+padding:12px 20px;
+border-radius:30px;
+color:#b8caff;
+font-size:12px;
+letter-spacing:1px;
+font-weight:700;
 }
 
-.menu {display:none}
-
-section {
-  position:relative;
-  z-index:1;
-  padding:110px 0;
+/* Hero */
+.hero{
+text-align:center;
+padding:95px 20px 65px;
+position:relative;
 }
 
-.hero {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  padding-top:125px;
+.badge{
+display:inline-block;
+padding:9px 18px;
+border:1px solid rgba(91,146,255,.35);
+border-radius:30px;
+color:#9bbdff;
+background:rgba(48,104,220,.12);
+font-size:12px;
+font-weight:700;
+margin-bottom:25px;
+box-shadow:0 0 25px rgba(55,116,255,.1);
 }
 
-.hero-grid {
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  gap:35px;
+.hero h1{
+font-size:clamp(38px,7vw,75px);
+font-weight:900;
+line-height:1.12;
+letter-spacing:-3px;
 }
 
-.availability {
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  border:1px solid var(--border);
-  padding:10px 15px;
-  border-radius:30px;
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:1.5px;
-  margin-bottom:30px;
+.gradient{
+background:linear-gradient(90deg,#5aa7ff,#9c70ff,#4ed9ff);
+-webkit-background-clip:text;
+color:transparent;
 }
 
-.green-dot {
-  height:7px;
-  width:7px;
-  border-radius:50%;
-  background:#46e5a3;
-  box-shadow:0 0 12px #46e5a3;
+.hero p{
+color:var(--muted);
+max-width:650px;
+margin:22px auto 30px;
+line-height:1.8;
+font-size:15px;
 }
 
-h1,h2,h3,h4 {
-  font-family:'Space Grotesk',sans-serif;
+.search-box{
+width:min(500px,90%);
+margin:auto;
+position:relative;
 }
 
-.hero h1 {
-  font-size:clamp(52px,7vw,88px);
-  line-height:1.02;
-  letter-spacing:-5px;
+.search-box input{
+width:100%;
+padding:17px 22px;
+border:1px solid rgba(120,157,255,.25);
+background:rgba(20,30,55,.8);
+color:white;
+border-radius:15px;
+outline:none;
+font-size:14px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
 }
 
-.gradient {
-  background:linear-gradient(110deg,#a28aff,#50d8ee,#9c8aff);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
+.search-box input:focus{
+border-color:#658fff;
+box-shadow:0 0 25px rgba(68,120,255,.2);
 }
 
-.role {
-  font-size:18px;
-  color:var(--muted);
-  margin-top:24px;
-  min-height:28px;
+/* Main sections */
+main{
+width:min(1150px,90%);
+margin:auto;
 }
 
-#typing {color:var(--cyan);font-weight:700}
-
-.hero-desc {
-  color:var(--muted);
-  max-width:520px;
-  font-size:14px;
-  line-height:1.95;
-  margin-top:20px;
+.section{
+margin-bottom:65px;
 }
 
-.actions {
-  display:flex;
-  gap:13px;
-  margin-top:32px;
-  flex-wrap:wrap;
+.section-title{
+font-size:23px;
+font-weight:800;
+margin-bottom:8px;
 }
 
-.btn {
-  padding:14px 22px;
-  border-radius:8px;
-  font-size:12px;
-  font-weight:700;
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  transition:.3s;
+.section-sub{
+color:var(--muted);
+font-size:13px;
+margin-bottom:25px;
 }
 
-.btn:hover {transform:translateY(-4px)}
-
-.primary {
-  background:linear-gradient(110deg,#8069ed,#398bdc);
-  color:white;
-  box-shadow:0 8px 28px rgba(120,100,230,.22);
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
 }
 
-.secondary {
-  background:var(--surface);
-  border:1px solid var(--border);
+/* Premium 3D cards */
+.tool-card{
+min-height:175px;
+padding:25px;
+position:relative;
+overflow:hidden;
+border-radius:20px;
+cursor:pointer;
+background:linear-gradient(145deg,#1a2845,#0d1529);
+border:1px solid rgba(126,161,255,.17);
+box-shadow:
+8px 10px 25px rgba(0,0,0,.4),
+inset 1px 1px 1px rgba(255,255,255,.09),
+inset -2px -2px 8px rgba(0,0,0,.3);
+transition:.35s;
+transform-style:preserve-3d;
 }
 
-.visual {
-  height:480px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  perspective:1000px;
+.tool-card:before{
+content:"";
+position:absolute;
+top:-100%;
+left:-50%;
+width:200%;
+height:100%;
+background:linear-gradient(transparent,rgba(112,163,255,.08),transparent);
+transform:rotate(25deg);
+transition:.6s;
 }
 
-.orbit {
-  position:absolute;
-  width:350px;
-  height:350px;
-  border:1px solid rgba(146,124,255,.28);
-  border-radius:50%;
-  transform:rotateX(70deg);
-  animation:orbit 15s linear infinite;
+.tool-card:hover:before{top:100%}
+
+.tool-card:hover{
+transform:perspective(800px) rotateX(5deg) rotateY(-5deg) translateY(-7px);
+border-color:rgba(103,147,255,.65);
+box-shadow:0 20px 45px rgba(37,90,200,.2),
+inset 1px 1px 2px rgba(255,255,255,.15);
 }
 
-.orbit.second {
-  width:430px;
-  height:430px;
-  border-color:rgba(67,217,239,.17);
-  animation-direction:reverse;
+.tool-icon{
+width:48px;
+height:48px;
+display:grid;
+place-items:center;
+border-radius:14px;
+background:linear-gradient(145deg,#347cff,#8245f7);
+font-size:23px;
+margin-bottom:19px;
+box-shadow:0 7px 15px rgba(53,104,255,.3);
 }
 
-@keyframes orbit {
-  to {transform:rotateX(70deg) rotateZ(360deg)}
+.tool-card h3{
+font-size:15px;
+margin-bottom:9px;
+position:relative;
 }
 
-.scene {
-  width:170px;
-  height:170px;
-  perspective:900px;
-  z-index:2;
+.tool-card p{
+color:#91a0bd;
+font-size:12px;
+line-height:1.6;
+position:relative;
 }
 
-.cube {
-  width:100%;
-  height:100%;
-  position:relative;
-  transform-style:preserve-3d;
-  animation:cube 15s linear infinite;
+.tool-card .arrow{
+position:absolute;
+right:22px;
+bottom:20px;
+color:#79a9ff;
+font-size:21px;
 }
 
-@keyframes cube {
-  to {transform:rotateX(335deg) rotateY(360deg)}
+/* Modal */
+.modal-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.8);
+backdrop-filter:blur(12px);
+z-index:50;
+display:none;
+align-items:center;
+justify-content:center;
+padding:15px;
 }
 
-.face {
-  position:absolute;
-  width:170px;
-  height:170px;
-  border:1px solid rgba(146,124,255,.85);
-  background:linear-gradient(135deg,rgba(146,124,255,.25),rgba(67,217,239,.1));
-  box-shadow:inset 0 0 35px rgba(146,124,255,.15),0 0 25px rgba(67,217,239,.1);
-  display:grid;
-  place-items:center;
-  color:var(--cyan);
-  font-size:25px;
-  font-weight:700;
-  backdrop-filter:blur(5px);
+.modal-overlay.active{display:flex}
+
+.modal{
+width:min(650px,100%);
+max-height:90vh;
+overflow-y:auto;
+padding:35px;
+border-radius:27px;
+background:linear-gradient(145deg,#19243d,#0d1427);
+border:1px solid rgba(120,158,255,.3);
+box-shadow:
+20px 25px 70px rgba(0,0,0,.65),
+inset 2px 2px 4px rgba(255,255,255,.1),
+inset -3px -3px 10px rgba(0,0,0,.4);
+transform:perspective(1000px) rotateX(2deg);
 }
 
-.front {transform:translateZ(85px)}
-.back {transform:rotateY(180deg) translateZ(85px)}
-.right {transform:rotateY(90deg) translateZ(85px)}
-.left {transform:rotateY(-90deg) translateZ(85px)}
-.top {transform:rotateX(90deg) translateZ(85px)}
-.bottom {transform:rotateX(-90deg) translateZ(85px)}
-
-.float {
-  position:absolute;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px 16px;
-  font-size:11px;
-  color:var(--cyan);
-  animation:float 4s ease-in-out infinite;
-  z-index:3;
+.modal-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
 }
 
-.f1 {top:75px;right:0}
-.f2 {bottom:80px;left:0;animation-delay:1.5s}
+.modal h2{font-size:25px}
 
-@keyframes float {
-  50% {transform:translateY(-15px)}
+.close-btn{
+width:48px;
+height:48px;
+border:0;
+border-radius:14px;
+color:white;
+background:rgba(255,255,255,.07);
+font-size:26px;
+cursor:pointer;
 }
 
-.section-head {margin-bottom:40px}
+.close-btn:hover{background:#a33b55}
 
-.tag {
-  font-size:11px;
-  letter-spacing:3px;
-  color:var(--cyan);
-  margin-bottom:15px;
+.modal-description{
+color:#a1aec7;
+margin:22px 0;
+font-size:14px;
+line-height:1.7;
 }
 
-.section-title {
-  font-size:clamp(35px,5vw,51px);
-  letter-spacing:-2px;
-  margin-bottom:16px;
+.upload-area{
+border:2px dashed rgba(110,154,255,.35);
+border-radius:19px;
+padding:35px 15px;
+text-align:center;
+background:rgba(6,15,36,.5);
+transition:.2s;
 }
 
-.subtitle {
-  font-size:14px;
-  color:var(--muted);
-  line-height:1.9;
-  max-width:650px;
+.upload-area.drag{
+border-color:#6e9fff;
+background:rgba(52,124,255,.12);
 }
 
-.grid-2 {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
+.upload-icon{
+font-size:46px;
+margin-bottom:15px;
 }
 
-.card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:30px;
-  transition:.35s;
+.upload-area p{
+color:#b5c4e2;
+font-size:14px;
+margin-bottom:18px;
 }
 
-.card:hover {
-  transform:translateY(-6px);
-  border-color:var(--accent);
-  box-shadow:0 15px 40px rgba(0,0,0,.12);
+input[type=file]{
+max-width:100%;
+color:#b8c5df;
+font-size:12px;
 }
 
-.card h3 {font-size:21px;margin-bottom:15px}
-
-.card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.95;
+.options{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;
+margin-top:20px;
 }
 
-.info {
-  display:grid;
-  gap:15px;
-  margin-top:20px;
+.option{
+display:flex;
+flex-direction:column;
+gap:8px;
+color:#b7c4de;
+font-size:12px;
 }
 
-.info-row {
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding-bottom:12px;
-  border-bottom:1px solid var(--border);
-  font-size:12px;
+.option input,.option select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #35466a;
+background:#0b1428;
+color:white;
+outline:none;
 }
 
-.info-row span:first-child {color:var(--muted)}
-.info-row span:last-child {text-align:right;font-weight:600}
-
-.edu-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
+.primary-btn,.download-btn{
+width:100%;
+padding:17px;
+margin-top:22px;
+border:0;
+border-radius:14px;
+color:white;
+font-weight:800;
+font-size:14px;
+cursor:pointer;
+background:linear-gradient(100deg,#2879ff,#813cf3);
+box-shadow:0 9px 25px rgba(68,90,255,.25);
+transition:.25s;
 }
 
-.edu-icon {font-size:32px;margin-bottom:18px}
-.edu-card small {color:var(--cyan);font-size:10px;letter-spacing:2px}
-.edu-card h3 {margin:12px 0}
-
-.skills {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
+.primary-btn:hover,.download-btn:hover{
+transform:translateY(-3px);
+filter:brightness(1.15);
 }
 
-.skill {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:23px 12px;
-  text-align:center;
-  transition:.3s;
+.primary-btn:disabled{
+opacity:.5;
+cursor:not-allowed;
+transform:none;
 }
 
-.skill:hover {transform:translateY(-5px);border-color:var(--accent)}
-.skill-icon {font-size:28px;margin-bottom:12px}
-.skill h4 {font-size:13px;margin-bottom:7px}
-.skill p {font-size:10px;color:var(--muted)}
-
-.project-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
+#status{
+margin-top:18px;
+font-size:13px;
+color:#b7c9e9;
+line-height:1.7;
+overflow-wrap:anywhere;
 }
 
-.project-image {
-  height:155px;
-  display:grid;
-  place-items:center;
-  font-size:50px;
-  background:linear-gradient(130deg,rgba(146,124,255,.25),rgba(67,217,239,.08));
-  border-radius:10px;
-  margin-bottom:23px;
+#downloadArea{display:none}
+
+.download-btn{
+background:linear-gradient(100deg,#09a878,#16b9bd);
 }
 
-.project-card h3 {margin-bottom:12px}
-.project-card p {margin-bottom:15px}
-
-.pill {
-  display:inline-block;
-  border:1px solid var(--border);
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:10px;
-  color:var(--cyan);
-  margin:3px;
+.file-note{
+color:#8494b2;
+font-size:11px;
+margin-top:12px;
+line-height:1.6;
 }
 
-.interest-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+/* Footer */
+footer{
+margin-top:80px;
+padding:45px 20px;
+border-top:1px solid rgba(255,255,255,.09);
+background:rgba(7,11,25,.7);
+text-align:center;
 }
 
-.interest .emoji {font-size:36px;margin-bottom:20px}
-.interest h3 {margin-bottom:10px}
-
-.goal {
-  padding:45px;
-  border-radius:20px;
-  border:1px solid var(--border);
-  background:linear-gradient(120deg,rgba(146,124,255,.16),rgba(67,217,239,.07));
+.footer-logo{
+font-size:24px;
+font-weight:900;
+margin-bottom:12px;
 }
 
-.goal h3 {font-size:29px;margin-bottom:18px}
-.goal p {font-size:14px;color:var(--muted);line-height:2}
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
+footer p{
+color:#8493b0;
+font-size:12px;
+line-height:2;
 }
 
-.contact-line {
-  padding:19px;
-  border:1px solid var(--border);
-  background:var(--surface);
-  border-radius:10px;
-  margin-top:12px;
+footer a{
+color:#81aaff;
+text-decoration:none;
 }
 
-.contact-line small {display:block;color:var(--muted);margin-bottom:8px}
-.contact-line strong {font-size:13px;overflow-wrap:anywhere}
+footer a:hover{text-decoration:underline}
 
-footer {
-  text-align:center;
-  padding:30px 0;
-  border-top:1px solid var(--border);
-  color:var(--muted);
-  font-size:11px;
-  position:relative;
-  z-index:1;
+@media(max-width:600px){
+header{height:70px;padding:0 5%}
+.logo{font-size:21px}
+.header-tag{font-size:9px;padding:10px}
+.hero{padding-top:70px}
+.hero h1{letter-spacing:-1.5px}
+.modal{padding:23px 18px}
+.modal h2{font-size:21px}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool-card{padding:17px;min-height:170px}
+.tool-card h3{font-size:13px}
+.tool-card p{font-size:11px}
+.tool-icon{width:42px;height:42px}
+.options{grid-template-columns:1fr}
 }
 
-footer span {color:var(--accent)}
-
-.reveal {
-  opacity:0;
-  transform:translateY(25px);
-  transition:.8s;
-}
-
-.reveal.show {opacity:1;transform:translateY(0)}
-
-#top {
-  position:fixed;
-  z-index:90;
-  bottom:25px;
-  right:25px;
-  width:43px;
-  height:43px;
-  border:0;
-  border-radius:50%;
-  color:white;
-  background:linear-gradient(120deg,#8069ed,#398bdc);
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-}
-
-#top.visible {opacity:1;pointer-events:auto}
-
-@media(max-width:850px) {
-  .links {
-    display:none;
-    position:absolute;
-    top:76px;
-    left:0;
-    width:100%;
-    background:var(--surface);
-    padding:25px;
-    flex-direction:column;
-  }
-  .links.active {display:flex}
-  .menu {display:block}
-  .hero-grid {grid-template-columns:1fr}
-  .visual {height:390px}
-  .skills {grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:560px) {
-  section {padding:78px 0}
-  .hero h1 {letter-spacing:-3px}
-  .visual {height:330px}
-  .scene {transform:scale(.8)}
-  .grid-2,.edu-grid,.project-grid,.contact-grid {grid-template-columns:1fr}
-  .interest-grid {grid-template-columns:1fr 1fr}
-  .goal {padding:27px}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
-  }
+@media(max-width:350px){
+.tools-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
-<canvas id="space"></canvas>
+
+<div class="background">
+<div class="stars" id="stars"></div>
+<div class="wave"></div>
+<div class="wave two"></div>
+</div>
 
 <header>
-  <div class="container nav">
-    <a class="logo" href="#home">JOVAN<span>.</span></a>
-
-    <nav class="links" id="links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#interests">Interests</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="nav-right">
-      <button class="theme" id="theme" aria-label="Change theme">☼</button>
-      <button class="menu" id="menu" aria-label="Open navigation">☰</button>
-    </div>
-  </div>
+<div class="logo">JOVAN <span>TOOLS</span></div>
+<div class="header-tag">✦ PDF & IMAGE STUDIO</div>
 </header>
 
-<main>
+<section class="hero">
+<div class="badge">✦ ALL-IN-ONE FILE CONVERTER</div>
+<h1>All your file tools.<br>
+<span class="gradient">One simple place.</span></h1>
+<p>
+Convert, merge, resize and manage your documents and images
+with simple tools. Fast, secure and easy to use.
+</p>
 
-<!-- HOME -->
-
-<section class="hero" id="home">
-<div class="container hero-grid">
-
-  <div class="reveal">
-    <div class="availability">
-      <span class="green-dot"></span>
-      STUDENT · CREATOR · EXPLORER
-    </div>
-
-    <h1>
-      Hello, I'm<br>
-      <span class="gradient">Jovan</span><br>
-      Biswas.
-    </h1>
-
-    <div class="role">
-      Passionate about <span id="typing"></span>
-    </div>
-
-    <p class="hero-desc">
-      A Computer Science and Engineering student at Andhra University,
-      exploring technology, artificial intelligence and creative ideas.
-      I believe in continuous learning, curiosity and building things
-      that make a difference.
-    </p>
-
-    <div class="actions">
-      <a href="#about" class="btn primary">Explore My World ↗</a>
-      <a href="resume.pdf" download class="btn secondary">Download CV ↓</a>
-    </div>
-  </div>
-
-  <div class="visual reveal">
-    <div class="orbit"></div>
-    <div class="orbit second"></div>
-
-    <div class="scene">
-      <div class="cube">
-        <div class="face front">J.</div>
-        <div class="face back">AI</div>
-        <div class="face right">CSE</div>
-        <div class="face left">∞</div>
-        <div class="face top">IDEA</div>
-        <div class="face bottom">CREATE</div>
-      </div>
-    </div>
-
-    <div class="float f1">✦ Always Learning</div>
-    <div class="float f2">⌘ Think · Build · Create</div>
-  </div>
-
+<div class="search-box">
+<input id="searchInput" type="search"
+placeholder="Search your tools...">
 </div>
 </section>
 
-<!-- ABOUT -->
+<main id="toolContainer">
 
-<section id="about">
-<div class="container reveal">
-
-  <div class="section-head">
-    <div class="tag">01 / ABOUT ME</div>
-    <h2 class="section-title">A little about <span class="gradient">myself.</span></h2>
-    <p class="subtitle">
-      A student with a passion for technology and a creative mind
-      that loves exploring different possibilities.
-    </p>
-  </div>
-
-  <div class="grid-2">
-
-    <div class="card">
-      <h3>Who Am I?</h3>
-      <p>
-        I'm Jovan Ponuel Biswas, originally from Bangladesh and
-        currently studying Computer Science and Engineering at
-        Andhra University, Visakhapatnam, India.
-        <br><br>
-        My journey started with a curiosity about science and
-        electronics. Over time, that curiosity developed into
-        an interest in programming, computer science and AI.
-        <br><br>
-        Outside academics, I enjoy music, playing guitar,
-        songwriting, travelling and discovering new places.
-        I like combining logical thinking with creative expression.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Personal Information</h3>
-      <div class="info">
-        <div class="info-row"><span>Full Name</span><span>Jovan Ponuel Biswas</span></div>
-        <div class="info-row"><span>Nationality</span><span>Bangladeshi</span></div>
-        <div class="info-row"><span>Location</span><span>Visakhapatnam, India</span></div>
-        <div class="info-row"><span>University</span><span>Andhra University</span></div>
-        <div class="info-row"><span>Department</span><span>CSE</span></div>
-        <div class="info-row"><span>Academic Year</span><span>2nd Year</span></div>
-        <div class="info-row"><span>Scholarship</span><span>ICCR</span></div>
-      </div>
-    </div>
-
-  </div>
-</div>
+<section class="section">
+<h2 class="section-title">PDF & Document Tools</h2>
+<p class="section-sub">Powerful tools for your documents.</p>
+<div class="tools-grid" id="pdfTools"></div>
 </section>
 
-<!-- EDUCATION -->
-
-<section id="education">
-<div class="container reveal">
-
-  <div class="section-head">
-    <div class="tag">02 / EDUCATION</div>
-    <h2 class="section-title">My academic <span class="gradient">journey.</span></h2>
-    <p class="subtitle">Every step is an opportunity to learn something new.</p>
-  </div>
-
-  <div class="edu-grid">
-
-    <div class="card edu-card">
-      <div class="edu-icon">🎓</div>
-      <small>2025 – PRESENT</small>
-      <h3>B.Tech Computer Science & Engineering</h3>
-      <p>
-        Andhra University, Visakhapatnam, Andhra Pradesh, India.
-        Currently pursuing my second year of undergraduate studies.
-        Exploring programming, computer systems and emerging technologies.
-      </p>
-    </div>
-
-    <div class="card edu-card">
-      <div class="edu-icon">🌏</div>
-      <small>INTERNATIONAL SCHOLARSHIP</small>
-      <h3>ICCR Scholarship</h3>
-      <p>
-        Studying in India under the Indian Council for Cultural
-        Relations scholarship programme, experiencing a new
-        academic and cultural environment.
-      </p>
-    </div>
-
-    <div class="card edu-card">
-      <div class="edu-icon">📚</div>
-      <small>PRE-UNIVERSITY</small>
-      <h3>Higher Secondary Education</h3>
-      <p>
-        Completed higher secondary education in Bangladesh
-        before beginning my undergraduate journey in India.
-      </p>
-    </div>
-
-    <div class="card edu-card">
-      <div class="edu-icon">🔬</div>
-      <small>EARLY INTEREST</small>
-      <h3>Science & Innovation</h3>
-      <p>
-        Participated in science-related activities and explored
-        electronics through small experimental projects,
-        including school science fair models.
-      </p>
-    </div>
-
-  </div>
-</div>
-</section>
-
-<!-- SKILLS -->
-
-<section id="skills">
-<div class="container reveal">
-
-  <div class="section-head">
-    <div class="tag">03 / TECHNOLOGY</div>
-    <h2 class="section-title">What I <span class="gradient">explore.</span></h2>
-    <p class="subtitle">
-      Technologies and subjects I am learning and interested in exploring.
-    </p>
-  </div>
-
-  <div class="skills">
-
-    <div class="skill">
-      <div class="skill-icon">💻</div>
-      <h4>C Programming</h4>
-      <p>Learning</p>
-    </div>
-
-    <div class="skill">
-      <div class="skill-icon">☕</div>
-      <h4>Java</h4>
-      <p>Learning</p>
-    </div>
-
-    <div class="skill">
-      <div class="skill-icon">🌐</div>
-      <h4>HTML & CSS</h4>
-      <p>Exploring</p>
-    </div>
-
-    <div class="skill">
-      <div class="skill-icon">🤖</div>
-      <h4>Artificial Intelligence</h4>
-      <p>Area of Interest</p>
-    </div>
-
-    <div class="skill">
-      <div class="skill-icon">⚙️</div>
-      <h4>Operating Systems</h4>
-      <p>Academic Learning</p>
-    </div>
-
-    <div class="skill">
-      <div class="skill-icon">🧠</div>
-      <h4>Problem Solving</h4>
-      <p>Developing</p>
-    </div>
-
-    <div class="skill">
-      <div class="skill-icon">🐧</div>
-      <h4>Linux</h4>
-      <p>Exploring</p>
-    </div>
-
-    <div class="skill">
-      <div class="skill-icon">🔧</div>
-      <h4>Git & GitHub</h4>
-      <p>Exploring</p>
-    </div>
-
-  </div>
-</div>
-</section>
-
-<!-- PROJECTS -->
-
-<section id="projects">
-<div class="container reveal">
-
-  <div class="section-head">
-    <div class="tag">04 / PROJECTS</div>
-    <h2 class="section-title">Ideas into <span class="gradient">reality.</span></h2>
-    <p class="subtitle">
-      A collection of things I have explored and projects
-      I want to develop further.
-    </p>
-  </div>
-
-  <div class="project-grid">
-
-    <div class="card project-card">
-      <div class="project-image">🎸</div>
-      <h3>Online Guitar Tuner</h3>
-      <p>
-        A web-based guitar tuning project designed to help
-        guitar players tune their instruments using an
-        accessible interface.
-      </p>
-      <span class="pill">HTML</span>
-      <span class="pill">CSS</span>
-      <span class="pill">JavaScript</span>
-    </div>
-
-    <div class="card project-card">
-      <div class="project-image">🎬</div>
-      <h3>Video Converter Website</h3>
-      <p>
-        Exploring a browser-based video conversion experience
-        with a focus on usability, simple controls and
-        convenient downloads.
-      </p>
-      <span class="pill">Web Development</span>
-      <span class="pill">JavaScript</span>
-    </div>
-
-    <div class="card project-card">
-      <div class="project-image">🚗</div>
-      <h3>Science Fair Projects</h3>
-      <p>
-        Earlier explorations included a remote-control car,
-        a fire-resistant car concept and a Li-Fi model
-        developed as science fair projects.
-      </p>
-      <span class="pill">Electronics</span>
-      <span class="pill">Innovation</span>
-    </div>
-
-    <div class="card project-card">
-      <div class="project-image">🌊</div>
-      <h3>AI for Flood Solutions</h3>
-      <p>
-        An area I want to explore in the future:
-        applying artificial intelligence and technology
-        to help address flooding challenges in Bangladesh.
-      </p>
-      <span class="pill">AI</span>
-      <span class="pill">Future Research</span>
-    </div>
-
-  </div>
-</div>
-</section>
-
-<!-- INTERESTS -->
-
-<section id="interests">
-<div class="container reveal">
-
-  <div class="section-head">
-    <div class="tag">05 / BEYOND TECHNOLOGY</div>
-    <h2 class="section-title">More than <span class="gradient">just code.</span></h2>
-    <p class="subtitle">
-      Creativity is an important part of who I am.
-      These are some of the things I enjoy.
-    </p>
-  </div>
-
-  <div class="interest-grid">
-
-    <div class="card interest">
-      <div class="emoji">🎸</div>
-      <h3>Music & Guitar</h3>
-      <p>Learning guitar, composing music and discovering melodies.</p>
-    </div>
-
-    <div class="card interest">
-      <div class="emoji">🎤</div>
-      <h3>Singing</h3>
-      <p>Enjoying musical performances and singing with university friends.</p>
-    </div>
-
-    <div class="card interest">
-      <div class="emoji">✍️</div>
-      <h3>Songwriting</h3>
-      <p>Expressing ideas and emotions through original Bengali songs.</p>
-    </div>
-
-    <div class="card interest">
-      <div class="emoji">🏞️</div>
-      <h3>Travelling</h3>
-      <p>Exploring beautiful destinations and experiencing new cultures.</p>
-    </div>
-
-    <div class="card interest">
-      <div class="emoji">📷</div>
-      <h3>Photography</h3>
-      <p>Capturing natural beauty, landscapes and everyday moments.</p>
-    </div>
-
-    <div class="card interest">
-      <div class="emoji">🔭</div>
-      <h3>Science & Discovery</h3>
-      <p>Exploring new ideas, technology and the world around me.</p>
-    </div>
-
-  </div>
-</div>
-</section>
-
-<!-- CAREER GOALS -->
-
-<section id="goals">
-<div class="container reveal">
-
-  <div class="section-head">
-    <div class="tag">06 / FUTURE VISION</div>
-    <h2 class="section-title">Where I want <span class="gradient">to go.</span></h2>
-  </div>
-
-  <div class="goal">
-    <h3>Technology with a purpose.</h3>
-    <p>
-      My long-term ambition is to grow as a computer science
-      professional, explore artificial intelligence and
-      develop technology that solves real-world problems.
-      <br><br>
-      I am particularly interested in how AI can contribute
-      to addressing environmental challenges, including
-      flood prediction and related problems in Bangladesh.
-      <br><br>
-      I want to keep learning, build meaningful projects,
-      gain practical experience and eventually use my
-      knowledge to contribute to society.
-    </p>
-  </div>
-
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-<div class="container reveal">
-
-  <div class="section-head">
-    <div class="tag">07 / GET IN TOUCH</div>
-    <h2 class="section-title">Let's connect<span class="gradient">.</span></h2>
-    <p class="subtitle">
-      Interested in technology, creative collaboration
-      or simply exchanging ideas? Feel free to connect.
-    </p>
-  </div>
-
-  <div class="contact-grid">
-
-    <div>
-      <div class="contact-line">
-        <small>EMAIL</small>
-        <strong>YOUR_EMAIL@gmail.com</strong>
-      </div>
-
-      <div class="contact-line">
-        <small>LOCATION</small>
-        <strong>Visakhapatnam, Andhra Pradesh, India</strong>
-      </div>
-
-      <div class="contact-line">
-        <small>UNIVERSITY</small>
-        <strong>Andhra University</strong>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Open to new ideas.</h3>
-      <p>
-        I enjoy meeting people who are passionate about
-        technology, creativity and learning.
-        <br><br>
-        You can find me on GitHub and LinkedIn.
-      </p>
-
-      <div class="actions">
-        <a href="https://github.com/" target="_blank" rel="noopener" class="btn primary">GitHub ↗</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn secondary">LinkedIn ↗</a>
-      </div>
-    </div>
-
-  </div>
-</div>
+<section class="section">
+<h2 class="section-title">Image Tools</h2>
+<p class="section-sub">Resize, convert and combine your images.</p>
+<div class="tools-grid" id="imageTools"></div>
 </section>
 
 </main>
 
 <footer>
-  <div class="container">
-    Designed & built with creativity by <span>Jovan Biswas</span>.
-    <br><br>
-    © <span id="year"></span> Jovan Ponuel Biswas. All rights reserved.
-  </div>
+<div class="footer-logo">JOVAN <span class="gradient">TOOLS</span></div>
+<p>All your document tools in one place.</p>
+<p>Contact: <a href="mailto:JOVANMUGDHO@gmail.com">
+JOVANMUGDHO@gmail.com</a></p>
+<p>© 2026 JOVAN TOOLS. All rights reserved.</p>
 </footer>
 
-<button id="top" aria-label="Back to top">↑</button>
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+<div class="modal">
+
+<div class="modal-top">
+<h2 id="modalTitle">Tool</h2>
+<button class="close-btn" onclick="closeModal()">×</button>
+</div>
+
+<p class="modal-description" id="modalDescription"></p>
+
+<div class="upload-area" id="uploadArea">
+<div class="upload-icon">📁</div>
+<p>Select or upload your files</p>
+<input type="file" id="fileInput" multiple>
+</div>
+
+<div class="options" id="extraOptions"></div>
+
+<button class="primary-btn" id="processBtn"
+onclick="processTool()">Process Files</button>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+<div id="downloadArea">
+<button class="download-btn" id="downloadBtn">
+↓ Download Your File
+</button>
+</div>
+
+<p class="file-note">
+Your files are processed in your browser.
+Keep this page open until processing is complete.
+</p>
+
+</div>
+</div>
 
 <script>
+/* =====================================
+JOVAN TOOLS - MAIN JAVASCRIPT
+===================================== */
 
-// THEME SWITCH
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-const themeBtn = document.getElementById('theme');
+/* Animated stars */
+const stars = document.getElementById('stars');
 
-themeBtn.addEventListener('click',()=>{
-  document.body.classList.toggle('light');
-  const light = document.body.classList.contains('light');
-  themeBtn.textContent = light ? '☾' : '☼';
-  localStorage.setItem('portfolio-theme',light?'light':'dark');
-});
-
-if(localStorage.getItem('portfolio-theme')==='light'){
-  document.body.classList.add('light');
-  themeBtn.textContent='☾';
+for(let i=0;i<45;i++){
+const s=document.createElement('span');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.setProperty('--duration',(3+Math.random()*7)+'s');
+s.style.setProperty('--move',(Math.random()*100-50)+'px');
+stars.appendChild(s);
 }
 
-// MOBILE MENU
-
-const menu = document.getElementById('menu');
-const links = document.getElementById('links');
-
-menu.addEventListener('click',()=>{
-  links.classList.toggle('active');
-});
-
-document.querySelectorAll('.links a').forEach(a=>{
-  a.addEventListener('click',()=>{
-    links.classList.remove('active');
-  });
-});
-
-// TYPEWRITER
-
-const words=[
-  'Artificial Intelligence.',
-  'Computer Science.',
-  'Creative Technology.',
-  'Music & Innovation.',
-  'Building New Ideas.'
+/* Tools list */
+const tools = [
+{
+id:'merge-pdf',name:'Merge PDF',icon:'📚',
+desc:'Combine multiple PDF files into one document.',
+category:'pdf',accept:'.pdf',multiple:true,
+output:'PDF'
+},
+{
+id:'split-pdf',name:'Split PDF',icon:'✂️',
+desc:'Separate every PDF page into individual PDF files.',
+category:'pdf',accept:'.pdf',multiple:false,
+output:'ZIP'
+},
+{
+id:'images-pdf',name:'Images to PDF',icon:'🖼️',
+desc:'Combine your images into one PDF document.',
+category:'pdf',accept:'image/',multiple:true,
+output:'PDF'
+},
+{
+id:'pdf-images',name:'PDF to Images',icon:'🌄',
+desc:'Convert PDF pages into PNG images.',
+category:'pdf',accept:'.pdf',multiple:false,
+output:'ZIP'
+},
+{
+id:'pdf-text',name:'PDF to Text',icon:'📝',
+desc:'Extract readable text from your PDF.',
+category:'pdf',accept:'.pdf',multiple:false,
+output:'TXT'
+},
+{
+id:'word-pdf',name:'Word to PDF',icon:'📄',
+desc:'Convert DOCX text into a PDF document.',
+category:'pdf',accept:'.docx',multiple:false,
+output:'PDF'
+},
+{
+id:'word-text',name:'Word to TXT',icon:'📃',
+desc:'Extract text from a DOCX document.',
+category:'pdf',accept:'.docx',multiple:false,
+output:'TXT'
+},
+{
+id:'excel-csv',name:'Excel to CSV',icon:'📊',
+desc:'Export the first worksheet as a CSV file.',
+category:'pdf',accept:'.xlsx,.xls',multiple:false,
+output:'CSV'
+},
+{
+id:'csv-excel',name:'CSV to Excel',icon:'📈',
+desc:'Convert a CSV file into an Excel workbook.',
+category:'pdf',accept:'.csv,.txt',multiple:false,
+output:'XLSX'
+},
+{
+id:'text-pdf',name:'Text to PDF',icon:'📑',
+desc:'Create a PDF document from a text file.',
+category:'pdf',accept:'.txt',multiple:false,
+output:'PDF'
+},
+{
+id:'image-convert',name:'Image Converter',icon:'🎨',
+desc:'Convert images into JPG, PNG or WEBP formats.',
+category:'image',accept:'image/',multiple:false,
+output:'Image'
+},
+{
+id:'image-resize',name:'Image Resizer',icon:'📐',
+desc:'Resize an image to your required dimensions.',
+category:'image',accept:'image/',multiple:false,
+output:'Image'
+},
+{
+id:'image-compress',name:'Image Compressor',icon:'⚡',
+desc:'Reduce image file size using browser compression.',
+category:'image',accept:'image/',multiple:false,
+output:'Image'
+},
+{
+id:'merge-images',name:'Merge Images',icon:'🖼️',
+desc:'Combine multiple images vertically or horizontally.',
+category:'image',accept:'image/*',multiple:true,
+output:'PNG'
+}
 ];
 
-let wordIndex=0;
-let charIndex=0;
-let deleting=false;
+const pdfGrid=document.getElementById('pdfTools');
+const imageGrid=document.getElementById('imageTools');
 
-function type(){
-  const current=words[wordIndex];
-  const target=document.getElementById('typing');
+function renderTools(query=''){
+pdfGrid.innerHTML='';
+imageGrid.innerHTML='';
 
-  target.textContent=current.substring(0,charIndex);
+tools.filter(t=>
+(t.name+' '+t.desc).toLowerCase().includes(query.toLowerCase())
+).forEach(t=>{
+const card=document.createElement('div');
+card.className='tool-card';
+card.innerHTML=&lt;div class="tool-icon"&gt;${t.icon}</div>
+<h3>${t.name}&lt;/h3&gt; &lt;p&gt;${t.desc}</p>
+<span class="arrow">↗</span>
+`;
+card.addEventListener('click',()=>openTool(t.id));
 
-  if(!deleting && charIndex<current.length){
-    charIndex++;
-    setTimeout(type,85);
-  }else if(deleting && charIndex>0){
-    charIndex--;
-    setTimeout(type,40);
-  }else{
-    deleting=!deleting;
-    if(!deleting){
-      wordIndex=(wordIndex+1)%words.length;
-    }
-    setTimeout(type,700);
-  }
+(t.category==='pdf'?pdfGrid:imageGrid).appendChild(card);
+});
 }
 
-type();
+renderTools();
 
-// SCROLL REVEAL
+document.getElementById('searchInput')
+.addEventListener('input',e=>renderTools(e.target.value));
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add('show');
-    }
-  });
-},{threshold:.12});
+/* Modal */
+let currentTool=null;
+let outputBlob=null;
+let outputName='download';
+let outputURL=null;
 
-document.querySelectorAll('.reveal').forEach(el=>{
-  observer.observe(el);
-});
+const modal=document.getElementById('modal');
+const fileInput=document.getElementById('fileInput');
+const uploadArea=document.getElementById('uploadArea');
+const statusBox=document.getElementById('status');
+const processBtn=document.getElementById('processBtn');
+const downloadArea=document.getElementById('downloadArea');
+const downloadBtn=document.getElementById('downloadBtn');
+const extraOptions=document.getElementById('extraOptions');
 
-// BACK TO TOP
+function openTool(id){
+currentTool=tools.find(t=>t.id===id);
+if(!currentTool)return;
 
-const topBtn=document.getElementById('top');
+document.getElementById('modalTitle').textContent=currentTool.name;
+document.getElementById('modalDescription').textContent=currentTool.desc;
 
-window.addEventListener('scroll',()=>{
-  topBtn.classList.toggle('visible',window.scrollY>400);
-});
+fileInput.value='';
+fileInput.accept=currentTool.accept;
+fileInput.multiple=currentTool.multiple;
 
-topBtn.addEventListener('click',()=>{
-  window.scrollTo({top:0,behavior:'smooth'});
-});
+statusBox.textContent='';
+extraOptions.innerHTML='';
+downloadArea.style.display='none';
+processBtn.disabled=false;
+processBtn.textContent='Process Files';
 
-// CURRENT YEAR
-
-document.getElementById('year').textContent=new Date().getFullYear();
-
-// THREE.JS BACKGROUND
-
-if(window.THREE){
-
-  const canvas=document.getElementById('space');
-
-  const scene=new THREE.Scene();
-
-  const camera=new THREE.PerspectiveCamera(
-    65,
-    window.innerWidth/window.innerHeight,
-    .1,
-    1000
-  );
-
-  camera.position.z=65;
-
-  const renderer=new THREE.WebGLRenderer({
-    canvas:canvas,
-    alpha:true,
-    antialias:true
-  });
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-  renderer.setSize(window.innerWidth,window.innerHeight);
-
-  const geometry=new THREE.BufferGeometry();
-  const count=1000;
-  const positions=new Float32Array(count*3);
-
-  for(let i=0;i<count*3;i++){
-    positions[i]=(Math.random()-.5)*150;
-  }
-
-  geometry.setAttribute(
-    'position',
-    new THREE.BufferAttribute(positions,3)
-  );
-
-  const material=new THREE.PointsMaterial({
-    color:0x8b7cff,
-    size:.13,
-    transparent:true,
-    opacity:.8
-  });
-
-  const stars=new THREE.Points(geometry,material);
-  scene.add(stars);
-
-  const group=new THREE.Group();
-  scene.add(group);
-
-  const sphereGeometry=new THREE.IcosahedronGeometry(12,1);
-
-  const sphereMaterial=new THREE.MeshBasicMaterial({
-    color:0x927cff,
-    wireframe:true,
-    transparent:true,
-    opacity:.08
-  });
-
-  const sphere=new THREE.Mesh(sphereGeometry,sphereMaterial);
-  group.add(sphere);
-
-  function animate(){
-    requestAnimationFrame(animate);
-
-    stars.rotation.y+=.00025;
-    stars.rotation.x+=.0001;
-
-    group.rotation.y+=.001;
-    group.rotation.x+=.0005;
-
-    renderer.render(scene,camera);
-  }
-
-  animate();
-
-  window.addEventListener('resize',()=>{
-    camera.aspect=window.innerWidth/window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth,window.innerHeight);
-  });
+addOptions(id);
+modal.classList.add('active');
 }
 
+function closeModal(){
+modal.classList.remove('active');
+}
+
+modal.addEventListener('click',e=>{
+if(e.target===modal)closeModal();
+});
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')closeModal();
+});
+
+/* Tool options */
+function addOptions(id){
+let html='';
+
+if(['image-convert','image-resize','image-compress'].includes(id)){
+html+=&lt;label class="option"&gt; Output format &lt;select id="formatOption"&gt; &lt;option value="image/jpeg"&gt;JPG&lt;/option&gt; &lt;option value="image/png"&gt;PNG&lt;/option&gt; &lt;option value="image/webp"&gt;WEBP&lt;/option&gt; &lt;/select&gt; &lt;/label&gt;;
+}
+
+if(id==='image-resize'){
+html+=&lt;label class="option"&gt;Width (px) &lt;input id="resizeWidth" type="number" min="1" max="12000" value="800"&gt; &lt;/label&gt; &lt;label class="option"&gt;Height (px) &lt;input id="resizeHeight" type="number" min="1" max="12000" value="800"&gt; &lt;/label&gt;;
+}
+
+if(id==='image-compress'){
+html+=&lt;label class="option"&gt;Image quality &lt;select id="qualityOption"&gt; &lt;option value=".5"&gt;Low&lt;/option&gt; &lt;option value=".7" selected&gt;Medium&lt;/option&gt; &lt;option value=".9"&gt;High&lt;/option&gt; &lt;/select&gt; &lt;/label&gt;;
+}
+
+if(id==='merge-images'){
+html+=&lt;label class="option"&gt;Merge direction &lt;select id="mergeDirection"&gt; &lt;option value="vertical"&gt;Vertical&lt;/option&gt; &lt;option value="horizontal"&gt;Horizontal&lt;/option&gt; &lt;/select&gt; &lt;/label&gt;;
+}
+
+extraOptions.innerHTML=html;
+}
+
+/* Drag and drop */
+['dragenter','dragover'].forEach(event=>{
+uploadArea.addEventListener(event,e=>{
+e.preventDefault();
+uploadArea.classList.add('drag');
+});
+});
+
+['dragleave','drop'].forEach(event=>{
+uploadArea.addEventListener(event,e=>{
+e.preventDefault();
+uploadArea.classList.remove('drag');
+});
+});
+
+uploadArea.addEventListener('drop',e=>{
+if(e.dataTransfer.files.length){
+fileInput.files=e.dataTransfer.files;
+}
+});
+
+/* Download system */
+function setDownload(blob,name){
+if(outputURL)URL.revokeObjectURL(outputURL);
+
+outputBlob=blob;
+outputName=name;
+outputURL=URL.createObjectURL(blob);
+
+downloadArea.style.display='block';
+downloadBtn.onclick=()=>{
+const a=document.createElement('a');
+a.href=outputURL;
+a.download=outputName;
+document.body.appendChild(a);
+a.click();
+a.remove();
+};
+
+statusBox.textContent='✓ Conversion completed successfully. Your file is ready!';
+}
+
+function setStatus(message){
+statusBox.textContent=message;
+}
+
+function safeName(name){
+return name.replace(/.[^/.]+`$/,'').replace(/[^\w-]/g,'_');
+}
+
+function getFiles(){
+return Array.from(fileInput.files||[]);
+}
+
+function checkFiles(files,count=1){
+if(files.length<count){
+throw new Error('Please select at least '+count+' file(s).');
+}
+}
+
+/* Read file */
+function readBuffer(file){
+return file.arrayBuffer();
+}
+
+/* Image loading */
+function loadImage(file){
+return new Promise((resolve,reject)=>{
+const url=URL.createObjectURL(file);
+const img=new Image();
+
+img.onload=()=>{
+URL.revokeObjectURL(url);
+resolve(img);
+};
+
+img.onerror=()=>{
+URL.revokeObjectURL(url);
+reject(new Error('Could not load image: '+file.name));
+};
+
+img.src=url;
+});
+}
+
+function canvasBlob(canvas,type,quality){
+return new Promise((resolve,reject)=>{
+canvas.toBlob(blob=>{
+if(blob)resolve(blob);
+else reject(new Error('Image conversion failed.'));
+},type,quality);
+});
+}
+
+function extension(type){
+return type==='image/png'?'png':
+type==='image/webp'?'webp':'jpg';
+}
+
+/* =====================================
+MAIN CONVERSION ENGINE
+===================================== */
+
+async function processTool(){
+const files=getFiles();
+
+processBtn.disabled=true;
+processBtn.textContent='Processing...';
+downloadArea.style.display='none';
+setStatus('Please wait. Processing your files...');
+
+try{
+checkFiles(files,currentTool.multiple?1:1);
+
+let result;
+
+switch(currentTool.id){
+
+/* 1. MERGE PDF */
+case 'merge-pdf':{
+checkFiles(files,2);
+
+const merged=await PDFLib.PDFDocument.create();
+
+for(const file of files){
+const source=await PDFLib.PDFDocument.load(
+await readBuffer(file)
+);
+
+const pages=await merged.copyPages(
+source,source.getPageIndices()
+);
+
+pages.forEach(p=>merged.addPage(p));
+}
+
+result=await merged.save();
+setDownload(new Blob([result],{type:'application/pdf'}),
+'merged-document.pdf');
+break;
+}
+
+/* 2. SPLIT PDF */
+case 'split-pdf':{
+const pdf=await PDFLib.PDFDocument.load(
+await readBuffer(files[0])
+);
+
+const zip=new JSZip();
+
+for(let i=0;i<pdf.getPageCount();i++){
+const doc=await PDFLib.PDFDocument.create();
+const [page]=await doc.copyPages(pdf,[i]);
+doc.addPage(page);
+
+const bytes=await doc.save();
+zip.file('page-'+(i+1)+'.pdf',bytes);
+}
+
+result=await zip.generateAsync({type:'blob'});
+setDownload(result,'split-pages.zip');
+break;
+}
+
+/* 3. IMAGES TO PDF */
+case 'images-pdf':{
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+
+for(let i=0;i<files.length;i++){
+const img=await loadImage(files[i]);
+const ratio=Math.min(190/img.width,277/img.height);
+
+const w=img.widthratio;
+const h=img.heightratio;
+
+if(i>0)doc.addPage();
+
+const canvas=document.createElement('canvas');
+canvas.width=img.width;
+canvas.height=img.height;
+canvas.getContext('2d').drawImage(img,0,0);
+
+const data=canvas.toDataURL('image/jpeg',.92);
+
+doc.addImage(data,'JPEG',(210-w)/2,(297-h)/2,w,h);
+}
+
+result=doc.output('blob');
+setDownload(result,'images-document.pdf');
+break;
+}
+
+/* 4. PDF TO IMAGES */
+case 'pdf-images':{
+const pdf=await pdfjsLib.getDocument({
+data:new Uint8Array(await readBuffer(files[0]))
+}).promise;
+
+const zip=new JSZip();
+
+for(let i=1;i<=pdf.numPages;i++){
+setStatus('Rendering page '+i+' of '+pdf.numPages+'...');
+
+const page=await pdf.getPage(i);
+const viewport=page.getViewport({scale:1.5});
+const canvas=document.createElement('canvas');
+
+canvas.width=viewport.width;
+canvas.height=viewport.height;
+
+await page.render({
+canvasContext:canvas.getContext('2d'),
+viewport
+}).promise;
+
+const blob=await canvasBlob(canvas,'image/png');
+zip.file('page-'+i+'.png',blob);
+canvas.width=0;
+canvas.height=0;
+}
+
+result=await zip.generateAsync({type:'blob'});
+setDownload(result,'pdf-images.zip');
+break;
+}
+
+/* 5. PDF TO TEXT */
+case 'pdf-text':{
+const pdf=await pdfjsLib.getDocument({
+data:new Uint8Array(await readBuffer(files[0]))
+}).promise;
+
+let text='';
+
+for(let i=1;i<=pdf.numPages;i++){
+const page=await pdf.getPage(i);
+const content=await page.getTextContent();
+
+text+='\n\n--- PAGE '+i+' ---\n\n';
+text+=content.items.map(item=>item.str).join(' ');
+}
+
+if(!text.replace(/[\s-]/g,'')){
+throw new Error('No extractable text found. This may be a scanned PDF.');
+}
+
+setDownload(new Blob([text],{type:'text/plain;charset=utf-8'}),
+safeName(files[0].name)+'.txt');
+break;
+}
+
+/* 6. WORD TO PDF */
+case 'word-pdf':{
+const data=await mammoth.extractRawText({
+arrayBuffer:await readBuffer(files[0])
+});
+
+if(!data.value.trim())throw new Error('No text found in this DOCX file.');
+
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF({unit:'mm',format:'a4'});
+const lines=doc.splitTextToSize(data.value,175);
+let y=18;
+
+lines.forEach(line=>{
+if(y>280){
+doc.addPage();
+y=18;
+}
+doc.text(line,17,y);
+y+=7;
+});
+
+setDownload(doc.output('blob'),
+safeName(files[0].name)+'.pdf');
+break;
+}
+
+/* 7. WORD TO TEXT */
+case 'word-text':{
+const data=await mammoth.extractRawText({
+arrayBuffer:await readBuffer(files[0])
+});
+
+setDownload(new Blob([data.value],{
+type:'text/plain;charset=utf-8'
+}),safeName(files[0].name)+'.txt');
+break;
+}
+
+/* 8. EXCEL TO CSV */
+case 'excel-csv':{
+const workbook=XLSX.read(
+await readBuffer(files[0]),{type:'array'}
+);
+
+const sheet=workbook.Sheets[workbook.SheetNames[0]];
+const csv=XLSX.utils.sheet_to_csv(sheet);
+
+setDownload(new Blob(['\ufeff',csv],{
+type:'text/csv;charset=utf-8'
+}),safeName(files[0].name)+'.csv');
+break;
+}
+
+/* 9. CSV TO EXCEL */
+case 'csv-excel':{
+const workbook=XLSX.read(
+await readBuffer(files[0]),{type:'array'}
+);
+
+const bytes=XLSX.write(workbook,{
+bookType:'xlsx',type:'array'
+});
+
+setDownload(new Blob([bytes],{
+type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+}),safeName(files[0].name)+'.xlsx');
+break;
+}
+
+/* 10. TEXT TO PDF */
+case 'text-pdf':{
+const text=await files[0].text();
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF();
+const lines=doc.splitTextToSize(text,175);
+let y=18;
+
+lines.forEach(line=>{
+if(y>280){
+doc.addPage();
+y=18;
+}
+doc.text(line,17,y);
+y+=7;
+});
+
+setDownload(doc.output('blob'),
+safeName(files[0].name)+'.pdf');
+break;
+}
+
+/* 11. IMAGE CONVERTER */
+case 'image-convert':
+case 'image-resize':
+case 'image-compress':{
+const img=await loadImage(files[0]);
+const canvas=document.createElement('canvas');
+
+let width=img.naturalWidth;
+let height=img.naturalHeight;
+
+if(currentTool.id==='image-resize'){
+width=Number(document.getElementById('resizeWidth').value);
+height=Number(document.getElementById('resizeHeight').value);
+
+if(!Number.isInteger(width)||!Number.isInteger(height)||
+width<1||height<1||width>12000||height>12000){
+throw new Error('Enter valid dimensions between 1 and 12000 pixels.');
+}
+}
+
+canvas.width=width;
+canvas.height=height;
+
+const ctx=canvas.getContext('2d');
+
+const format=document.getElementById('formatOption').value;
+
+// JPG has no transparency; use white background.
+if(format==='image/jpeg'){
+ctx.fillStyle='#ffffff';
+ctx.fillRect(0,0,width,height);
+}
+
+ctx.drawImage(img,0,0,width,height);
+
+let quality=.92;
+
+if(currentTool.id==='image-compress'){
+quality=Number(document.getElementById('qualityOption').value);
+}
+
+const blob=await canvasBlob(
+canvas,format,
+format==='image/png'?undefined:quality
+);
+
+setDownload(blob,
+safeName(files[0].name)+'-converted.'+extension(format));
+
+canvas.width=0;
+canvas.height=0;
+break;
+}
+
+/* 12. MERGE IMAGES */
+case 'merge-images':{
+checkFiles(files,2);
+
+const images=[];
+for(const file of files){
+images.push(await loadImage(file));
+}
+
+const direction=document.getElementById('mergeDirection').value;
+const maxWidth=Math.max(...images.map(img=>img.width));
+const maxHeight=Math.max(...images.map(img=>img.height));
+
+const width=direction==='vertical'?maxWidth:
+images.reduce((sum,img)=>sum+img.width,0);
+
+const height=direction==='vertical'?
+images.reduce((sum,img)=>sum+img.height,0):maxHeight;
+
+if(width>20000||height>20000||width*height>80000000){
+throw new Error('Combined image is too large. Use smaller images.');
+}
+
+const canvas=document.createElement('canvas');
+canvas.width=width;
+canvas.height=height;
+
+const ctx=canvas.getContext('2d');
+ctx.fillStyle='#ffffff';
+ctx.fillRect(0,0,width,height);
+
+let offset=0;
+
+images.forEach(img=>{
+if(direction==='vertical'){
+ctx.drawImage(img,0,offset);
+offset+=img.height;
+}else{
+ctx.drawImage(img,offset,0);
+offset+=img.width;
+}
+});
+
+result=await canvasBlob(canvas,'image/png');
+
+setDownload(result,'merged-images.png');
+
+canvas.width=0;
+canvas.height=0;
+break;
+}
+
+default:
+throw new Error('This tool is not available.');
+}
+
+}catch(error){
+console.error(error);
+setStatus('✕ Error: '+(error.message||'Conversion failed. Please try again.'));
+}finally{
+processBtn.disabled=false;
+processBtn.textContent='Process Files';
+}
+}
+
+/* Clear old download URL on page exit */
+window.addEventListener('beforeunload',()=>{
+if(outputURL)URL.revokeObjectURL(outputURL);
+});
 </script>
 
 </body>
