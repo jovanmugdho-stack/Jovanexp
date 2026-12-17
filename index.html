@@ -2,231 +2,276 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0d14">
-<title>Convert with Jovan | Premium File Studio</title>
-<meta name="description" content="Convert images, PDFs and text locally in your browser with Convert with Jovan.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- PDF, image and archive engines -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convert with Jovan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/utif/3.1.0/UTIF.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script>
-if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-</script>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <style>
-:root{--bg:#080b11;--panel:#111722;--panel2:#171e2b;--line:#293346;--text:#f4f7fc;--muted:#9ba8bb;--blue:#72baff;--blue2:#4299f4;--cyan:#76e0ff;--danger:#ff8796;--green:#74e1b0;--shadow:0 25px 70px #0008}
-*{box-sizing:border-box}
+:root{--bg:#07070f;--card:#13132a99;--tx:#f3f3fa;--mu:#a0a0bd;--ac:#d4af63;--ac2:#7c5cff;--bd:#ffffff1c}
+body.light{--bg:#f4f1ea;--card:#ffffffcc;--tx:#1b1b2b;--mu:#666680;--ac:#a8812f;--ac2:#5a3fe0;--bd:#00000018}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 15% 5%,#163a5c66,transparent 45%),radial-gradient(ellipse at 90% 70%,#163a4b55,transparent 40%),linear-gradient(#080b11,#0d121b)}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#7abfff0b 1px,transparent 1px),linear-gradient(90deg,#7abfff0b 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:var(--blue)}
-.topbar{position:sticky;top:0;z-index:20;background:#090c12eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
-.nav{max-width:1220px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-1px}.brand span{color:var(--blue)}
-.nav-actions{display:flex;gap:10px}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:12px 18px;border-radius:14px;font-weight:600;transition:.2s}
-.btn:hover{border-color:var(--blue);transform:translateY(-1px)}
-.btn.primary{background:linear-gradient(135deg,var(--blue),#4b9cf0);color:#07111d;border:0;box-shadow:0 8px 28px #4c9ef033}
-.btn.primary:hover{filter:brightness(1.06)}
-.btn.large{width:100%;padding:18px;font-size:18px;border-radius:18px}
-main{max-width:1220px;margin:auto;padding:28px 24px 80px}
-.hero{text-align:center;padding:45px 0 35px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #72baff44;background:#72baff12;color:#a9d9ff;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.5px}
-.hero h1{font-size:clamp(34px,6vw,66px);letter-spacing:-3px;line-height:1.08;margin:20px auto 15px;max-width:900px}
-.hero h1 span{background:linear-gradient(90deg,#f4f7fc,#83c7ff,#6ce0ff);background-clip:text;color:transparent}
-.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:1.7}
-.search{margin:30px auto 0;max-width:600px;position:relative}
-.search input{width:100%;padding:16px 18px 16px 48px;background:#111722;border:1px solid var(--line);border-radius:16px;color:var(--text);outline:none}
-.search input:focus{border-color:var(--blue)}
-.search .glass{position:absolute;left:17px;top:16px;color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:20px 0}
-.section-head h2{margin:0;font-size:24px;letter-spacing:-.7px}.section-head p{margin:7px 0 0;color:var(--muted)}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.tool{min-height:155px;text-align:left;border:1px solid #263245;background:linear-gradient(145deg,#151c28,#0f141d);padding:20px;border-radius:20px;color:var(--text);transition:.22s;position:relative;overflow:hidden}
-.tool:before{content:"";position:absolute;width:100px;height:100px;right:-45px;top:-45px;border-radius:50%;background:#72baff15;filter:blur(5px)}
-.tool:hover{transform:translateY(-4px);border-color:#72baff99;box-shadow:0 15px 35px #0005}
-.tool-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#72baff19;color:var(--blue);font-size:22px;margin-bottom:15px}
-.tool h3{font-size:16px;margin:0 0 8px}.tool p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.workspace{display:none;max-width:900px;margin:0 auto}
-.workspace.active{display:block}
-.home.hidden{display:none}
-.work-head{display:flex;align-items:center;gap:12px;margin:10px 0 22px}
-.back{width:43px;height:43px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:22px}
-.work-head h2{margin:0;font-size:clamp(22px,4vw,30px)}.work-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.panel{background:linear-gradient(150deg,#121923f5,#0f141cf5);border:1px solid #2a3547;border-radius:25px;padding:clamp(17px,4vw,30px);box-shadow:var(--shadow)}
-.dropzone{border:2px dashed #526078;border-radius:22px;padding:34px 18px;text-align:center;background:#72baff07;transition:.2s}
-.dropzone.drag{border-color:var(--blue);background:#72baff16}
-.dropzone .uploadicon{font-size:38px;color:var(--blue);margin-bottom:10px}
-.dropzone h3{margin:5px 0 9px}.dropzone p{color:var(--muted);font-size:14px;margin:0 0 18px}
-.fileinput{display:none}
-.files{display:grid;gap:10px;margin:18px 0}
-.fileitem{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid #2b3444;background:#151b25;border-radius:15px;min-width:0}
-.thumb{width:58px;height:58px;border-radius:11px;background:#202938;display:grid;place-items:center;overflow:hidden;flex-shrink:0;color:var(--blue);font-size:20px}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.fileinfo{min-width:0;flex:1}.filename{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.filesize{font-size:12px;color:var(--muted);margin-top:5px}
-.remove{border:0;background:transparent;color:var(--danger);font-size:23px;padding:5px 9px}
-.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
-.field{display:grid;gap:9px}.field label{color:#cbd5e4;font-size:14px;font-weight:600}
-.field select,.field input,.field textarea{width:100%;padding:14px 15px;border:1px solid #303b4d;border-radius:14px;background:#171e29;color:var(--text);outline:none}
-.field textarea{min-height:160px;resize:vertical;line-height:1.5}
-.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--blue)}
-.full{grid-column:1/-1}
-.hint{font-size:12px;color:var(--muted);line-height:1.6}
-.progresswrap{display:none;margin:20px 0}.progressbar{height:9px;border-radius:99px;background:#242d3b;overflow:hidden}.progressbar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--cyan));transition:width .2s}
-.progresslabel{text-align:center;color:var(--muted);font-size:13px;margin-top:9px}
-.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;display:none;line-height:1.5}.status.error{display:block;background:#ff879611;border:1px solid #ff879644;color:#ff9ca8}.status.success{display:block;background:#74e1b011;border:1px solid #74e1b044;color:#8be7bc}.status.info{display:block;background:#72baff11;border:1px solid #72baff44;color:#a9d9ff}
-.result{display:none;margin-top:18px;padding:18px;border:1px solid #74e1b055;background:#74e1b00b;border-radius:17px}.result.show{display:block}.result h3{margin:0 0 8px}.result p{color:var(--muted);font-size:13px}
-.result-actions{display:flex;flex-wrap:wrap;gap:10px}
-.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:15px}
-.preview img{width:100%;max-height:190px;object-fit:contain;background:#171e29;border:1px solid var(--line);border-radius:12px;padding:5px}
-.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:35px 0}
-.info-card{border:1px solid var(--line);background:#111722aa;border-radius:17px;padding:17px}.info-card strong{display:block;margin-bottom:7px}.info-card span{font-size:12px;color:var(--muted);line-height:1.5}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-top:1px solid #ffffff10}
-footer strong{color:var(--blue)}
-@media(max-width:900px){.tools{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.nav{padding:15px}.nav-actions .btn{padding:10px 13px}main{padding:18px 14px 55px}.hero{padding:32px 0 25px}.hero h1{letter-spacing:-1.5px}.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool{padding:16px;min-height:145px}.tool h3{font-size:14px}.settings{grid-template-columns:1fr}.full{grid-column:auto}.info-strip{grid-template-columns:1fr}.panel{border-radius:20px}}
-@media(max-width:370px){.tools{grid-template-columns:1fr}.tool{min-height:120px}}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background .4s,color .4s;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;position:sticky;top:0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 55%,transparent);border-bottom:1px solid var(--bd);z-index:5}
+h1{font-size:1.3rem;font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+#mode{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:8px 16px;border-radius:30px;cursor:pointer;font-size:.85rem;backdrop-filter:blur(10px)}
+.hero{text-align:center;padding:60px 5% 10px}
+.hero h2{font-size:clamp(1.8rem,6vw,3.2rem);font-weight:800;line-height:1.15}
+.hero h2 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--mu);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;padding:34px 5%;max-width:1100px;margin:auto;perspective:1000px}
+.tool{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:26px 12px;text-align:center;cursor:pointer;transition:transform .15s ease-out,border-color .3s,box-shadow .3s;box-shadow:0 10px 30px #0004;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform-style:preserve-3d}
+.tool:hover{border-color:var(--ac);box-shadow:0 18px 44px #7c5cff33}
+.tool .i{font-size:2.1rem;display:block;margin-bottom:8px;transform:translateZ(30px)}
+.tool b{font-size:.88rem;display:block;transform:translateZ(18px)}
+.star{position:absolute;color:var(--ac);opacity:.7;animation:fl 5s ease-in-out infinite;pointer-events:none}
+@keyframes fl{0%,100%{transform:translateY(0) scale(1);opacity:.25}50%{transform:translateY(-12px) scale(1.4);opacity:.95}}
+#panel{display:none;max-width:760px;margin:10px auto 70px;padding:26px;background:var(--card);border:1px solid var(--bd);border-radius:24px;width:92%;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 60px #0005;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#panel h3{margin-bottom:16px;color:var(--ac)}
+.drop{display:block;border:2px dashed var(--ac);border-radius:16px;padding:30px;text-align:center;cursor:pointer;color:var(--mu);transition:.2s}
+.drop.over,.drop:hover{background:#d4af6320}
+textarea,input[type=text],input[type=number],select{width:100%;padding:12px;margin-top:10px;border-radius:12px;border:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);font-family:inherit}
+textarea{min-height:160px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:14px;font-weight:600;font-size:1rem;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #7c5cff55}
+.btn:disabled{opacity:.5}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.th{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.65rem;text-align:center;color:var(--mu)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th i{position:absolute;top:2px;right:4px;cursor:pointer;font-style:normal;background:#000a;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;font-size:.7rem;text-align:center}
+#msg{margin-top:14px;color:var(--mu);font-size:.9rem;text-align:center}
+.bar{height:6px;background:var(--bd);border-radius:6px;margin-top:12px;overflow:hidden;display:none}.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:.2s}
+a.dl{display:block;margin-top:14px;text-align:center;padding:14px;border-radius:14px;background:#1fa66a;color:#fff;text-decoration:none;font-weight:600}
+.waves{position:relative;height:90px;margin-top:20px;overflow:hidden}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:wv 14s linear infinite}
+.waves svg:nth-child(2){animation-duration:22s;opacity:.5;animation-direction:reverse}
+@keyframes wv{to{transform:translateX(-50%)}}
+footer{text-align:center;padding:24px 5% 30px;color:var(--mu);font-size:.85rem;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+footer a{color:var(--ac)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <nav class="nav">
-    <div class="brand">Convert <span>with Jovan</span></div>
-    <div class="nav-actions"><button class="btn" onclick="goHome()">⌂ Home</button></div>
-  </nav>
-</header>
-<main>
-<section class="home" id="home">
-  <div class="hero">
-    <div class="eyebrow">✦ PREMIUM FILE STUDIO · BROWSER BASED</div>
-    <h1>Your files. <span>Converted beautifully.</span></h1>
-    <p>Convert images, PDFs and text in a few clicks. Choose a tool, upload your files, adjust the options and download your result. Most processing happens directly in your browser.</p>
-    <div class="search"><span class="glass">⌕</span><input id="toolSearch" type="search" placeholder="Search tools: image to PDF, resize, merge…" oninput="filterTools()"></div>
-  </div>
-  <div class="section-head"><div><h2>All tools</h2><p>Simple tools for everyday file tasks.</p></div></div>
-  <div class="tools" id="toolGrid"></div>
-  <div class="info-strip">
-    <div class="info-card"><strong>🔒 Browser-first privacy</strong><span>Files are handled in your browser whenever the selected format and tool allow it. No upload server is used by this page.</span></div>
-    <div class="info-card"><strong>⚡ Easy workflow</strong><span>Pick a tool, add files, set options, convert and download. You can remove unwanted files before conversion.</span></div>
-    <div class="info-card"><strong>🧩 Format support varies</strong><span>Common formats work natively. HEIC/HEIF and TIFF have helper decoders. Some camera RAW, JXL, JP2 and unusual formats need specialized engines or server-side conversion.</span></div>
-  </div>
-</section>
-<section class="workspace" id="workspace">
-  <div class="work-head"><button class="back" onclick="goHome()" aria-label="Back">←</button><div><h2 id="workTitle">Tool</h2><p id="workDesc">Upload your files below.</p></div></div>
-  <div class="panel">
-    <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
-      <div class="uploadicon">⇧</div><h3>Click here or drag and drop files</h3>
-      <p id="dropHint">Add files to start your conversion.</p>
-      <button class="btn primary" type="button" onclick="event.stopPropagation();document.getElementById('fileInput').click()">＋ Upload Files</button>
-      <p style="margin-top:17px;margin-bottom:0">Files are processed in your browser.</p>
-    </div>
-    <input class="fileinput" id="fileInput" type="file" multiple>
-    <div class="files" id="fileList"></div>
-    <div class="settings" id="settings"></div>
-    <button class="btn primary large" id="convertBtn" onclick="convertFiles()">Convert Now →</button>
-    <div class="progresswrap" id="progressWrap"><div class="progressbar"><div id="progressBar"></div></div><div class="progresslabel" id="progressLabel">Preparing…</div></div>
-    <div class="status" id="status"></div>
-    <div class="result" id="result"><h3>✓ Conversion complete</h3><p id="resultText">Your file is ready.</p><div class="result-actions" id="resultActions"></div></div>
-    <div class="preview" id="preview"></div>
-  </div>
-</section>
-</main>
-<footer>Made for everyday file tasks · <strong>Convert with Jovan</strong> · Files stay on your device when browser processing is supported.</footer>
+<canvas id="bg"></canvas>
+<header><h1>✦ Convert with Jovan</h1><button id="mode">🌙 Dark / ☀️ Light</button></header>
+<section class="hero"><h2>Convert Any File,<br><span>Instantly & Beautifully</span></h2><p>Fast • Secure • 100% Free — your files never leave your device</p></section>
+<div class="grid" id="grid"></div>
+<div id="panel"></div>
+<div class="waves">
+<svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="#7c5cff55" d="M0 50 Q150 0 300 50 T600 50 T900 50 T1200 50 V100 H0Z"/></svg>
+<svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="#d4af6355" d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V100 H0Z"/></svg>
+</div>
+<footer>© Convert with Jovan • Contact: <a href="mailto:jovanmugdho@gmail.com">jovanmugdho@gmail.com</a></footer>
+
 <script>
-"use strict";
-const tools=[
-{id:"imgpdf",name:"Image to PDF",desc:"Turn one or many images into a PDF.",icon:"▧",accept:"image/*,.heic,.heif,.tif,.tiff,.avif,.bmp,.gif,.svg,.ico,.jfif,.jxl,.jp2,.dng,.raw",multiple:true,settings:"imgpdf"},
-{id:"pdfimg",name:"PDF to Image",desc:"Export PDF pages as PNG or JPEG.",icon:"▣",accept:".pdf",multiple:false,settings:"pdfimg"},
-{id:"textpdf",name:"Text to PDF",desc:"Write or paste text and create a PDF.",icon:"T",accept:"",multiple:false,settings:"textpdf"},
-{id:"pdftext",name:"PDF to Text",desc:"Extract selectable text from PDF pages.",icon:"≡",accept:".pdf",multiple:false,settings:"pdftext"},
-{id:"merge",name:"Merge PDF",desc:"Combine multiple PDF files into one.",icon:"⊕",accept:".pdf",multiple:true,settings:"merge"},
-{id:"compress",name:"Compress PDF",desc:"Re-save PDF and optimize its structure.",icon:"⇣",accept:".pdf",multiple:false,settings:"compress"},
-{id:"resizepdf",name:"Resize PDF",desc:"Change page dimensions of a PDF.",icon:"↔",accept:".pdf",multiple:false,settings:"resizepdf"},
-{id:"resizeimg",name:"Resize Image",desc:"Change image dimensions and output type.",icon:"⤢",accept:"image/*,.heic,.heif,.tif,.tiff,.avif,.bmp,.gif,.svg,.ico,.jfif,.jxl,.jp2,.dng,.raw",multiple:false,settings:"resizeimg"},
-{id:"rotatepdf",name:"Rotate PDF",desc:"Rotate PDF pages by 90, 180 or 270 degrees.",icon:"⟳",accept:".pdf",multiple:false,settings:"rotatepdf"},
-{id:"rotateimg",name:"Rotate Image",desc:"Rotate an image and save it in a common format.",icon:"⤾",accept:"image/*,.heic,.heif,.tif,.tiff,.avif,.bmp,.gif,.svg,.ico,.jfif,.jxl,.jp2,.dng,.raw",multiple:false,settings:"rotateimg"},
-{id:"split",name:"Split PDF",desc:"Export selected PDF pages into separate files.",icon:"⋮",accept:".pdf",multiple:false,settings:"split"},
-{id:"cropimg",name:"Crop Image",desc:"Crop image by setting pixel margins.",icon:"⌗",accept:"image/*,.heic,.heif,.tif,.tiff,.avif,.bmp,.gif,.svg,.ico,.jfif,.jxl,.jp2,.dng,.raw",multiple:false,settings:"cropimg"}
+/* ---------- 3D BACKGROUND ---------- */
+(function(){
+ const cv=document.getElementById('bg');
+ const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,100);C.position.z=9;
+ const g=new THREE.Group();S.add(g);
+ const mk=(geo,col,x,y,z,s)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:.35}));m.position.set(x,y,z);m.scale.setScalar(s);g.add(m);return m};
+ const a=mk(new THREE.IcosahedronGeometry(1,1),0x7c5cff,-4,1.5,-2,2.2);
+ const b=mk(new THREE.TorusKnotGeometry(1,.3,100,12),0xd4af63,4.5,-1.5,-3,1.6);
+ const c=mk(new THREE.OctahedronGeometry(1),0x4ecbff,0,-4,-4,1.8);
+ const N=700,pos=new Float32Array(N*3);
+ for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*40;
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:.06,transparent:true,opacity:.8}));S.add(pts);
+ let mx=0,my=0,run=true;
+ const mv=e=>{const p=e.touches?e.touches[0]:e;mx=(p.clientX/innerWidth-.5);my=(p.clientY/innerHeight-.5)};
+ addEventListener('mousemove',mv);addEventListener('touchmove',mv,{passive:true});
+ function rs(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+ addEventListener('resize',rs);rs();
+ document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
+ const clk=new THREE.Clock();
+ function loop(){
+  if(!run)return;requestAnimationFrame(loop);
+  const t=clk.getElapsedTime();
+  a.rotation.x=t*.25;a.rotation.y=t*.2;a.position.y=1.5+Math.sin(t)*.4;
+  b.rotation.x=t*.2;b.rotation.y=-t*.3;b.position.y=-1.5+Math.cos(t*.8)*.4;
+  c.rotation.y=t*.35;c.rotation.z=t*.15;
+  pts.rotation.y=t*.02;
+  g.rotation.y+=(mx*.6-g.rotation.y)*.04;g.rotation.x+=(my*.4-g.rotation.x)*.04;
+  C.position.x+=(mx*1.2-C.position.x)*.04;C.position.y+=(-my*.8-C.position.y)*.04;C.lookAt(0,0,0);
+  R.render(S,C);
+ }
+ loop();
+ document.getElementById('mode').addEventListener('click',()=>{const l=document.body.classList.contains('light');pts.material.color.set(l?0x333355:0xffffff);pts.material.opacity=l?.6:.8});
+})();
+
+/* ---------- APP ---------- */
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const {PDFDocument}=PDFLib;
+const $=s=>document.querySelector(s);
+const IMG='image/*,.heic,.heif,.webp,.bmp,.gif,.tiff,.avif';
+const TOOLS=[
+['img2pdf','🖼️','Image to PDF','img',IMG,1],
+['pdf2img','📄','PDF to Image','pdf','application/pdf,.pdf',0],
+['txt2pdf','✍️','Text to PDF','txt','',0],
+['pdf2txt','📝','PDF to Text','pdf','application/pdf,.pdf',0],
+['resize','📐','Resize Image','img',IMG,0],
+['resol','🔍','Change Resolution','img',IMG,0],
+['merge','🧩','Merge PDF','pdf','application/pdf,.pdf',1],
+['split','✂️','Split PDF','pdf','application/pdf,.pdf',0],
+['compress','🗜️','Compress PDF','pdf','application/pdf,.pdf',0],
+['mimg','🧱','Merge Images','img',IMG,1]
 ];
-let activeTool=null,selectedFiles=[],outputFiles=[];
-const $=id=>document.getElementById(id);
-function renderTools(list=tools){$("toolGrid").innerHTML=list.map(t=>`<button class="tool" onclick="openTool('${t.id}')"><div class="tool-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p></button>`).join("");}
-function filterTools(){let q=$("toolSearch").value.toLowerCase();renderTools(tools.filter(t=>(t.name+" "+t.desc).toLowerCase().includes(q)));}
-function openTool(id){activeTool=tools.find(t=>t.id===id);if(!activeTool)return;$("home").classList.add("hidden");$("workspace").classList.add("active");$("workTitle").textContent=activeTool.name;$("workDesc").textContent=activeTool.desc;$("fileInput").accept=activeTool.accept;$("fileInput").multiple=activeTool.multiple;selectedFiles=[];outputFiles=[];$("fileList").innerHTML="";$("preview").innerHTML="";$("result").classList.remove("show");hideStatus();renderSettings();updateHint();window.scrollTo({top:0,behavior:"smooth"});}
-function goHome(){$("workspace").classList.remove("active");$("home").classList.remove("hidden");activeTool=null;window.scrollTo({top:0,behavior:"smooth"});}
-function updateHint(){$("dropHint").textContent=activeTool?.id==="imgpdf"?"Choose images in common formats, including HEIC/HEIF and TIFF where decoder support is available.":"Add the file or files needed for this tool.";}
-$("fileInput").addEventListener("change",e=>addFiles(e.target.files));
-const dz=$("dropzone");["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag");}));
-["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag");}));
-dz.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
-function addFiles(files){if(!activeTool)return;let arr=[...files];if(!activeTool.multiple)arr=arr.slice(0,1);if(activeTool.id==="imgpdf"||activeTool.id==="resizeimg"||activeTool.id==="rotateimg"||activeTool.id==="cropimg")arr=arr.filter(f=>!f.type.includes("pdf"));if(activeTool.id!=="imgpdf"&&activeTool.multiple===false&&arr.length)selectedFiles=[];selectedFiles.push(...arr);if(!activeTool.multiple)selectedFiles=selectedFiles.slice(0,1);updateFileList();$("result").classList.remove("show");hideStatus();}
-function updateFileList(){$("fileList").innerHTML=selectedFiles.map((f,i)=>`<div class="fileitem"><div class="thumb" id="thumb${i}">${f.type.startsWith("image/")?"▧":"▣"}</div><div class="fileinfo"><div class="filename" title="${escapeHTML(f.name)}">${escapeHTML(f.name)}</div><div class="filesize">${formatBytes(f.size)} · ${escapeHTML(f.type||"Unknown type")}</div></div><button class="remove" onclick="removeFile(${i})" aria-label="Remove file">×</button></div>`).join("");selectedFiles.forEach((f,i)=>{if(f.type.startsWith("image/")){let u=URL.createObjectURL(f),im=new Image();im.onload=()=>{$("thumb"+i).innerHTML="";$("thumb"+i).appendChild(im);};im.src=u;}});}
-function removeFile(i){selectedFiles.splice(i,1);updateFileList();}
-function formatBytes(n){if(!n)return"0 B";let u=["B","KB","MB","GB"],i=Math.floor(Math.log(n)/Math.log(1024));return(n/Math.pow(1024,i)).toFixed(i?1:0)+" "+u[i];}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function field(label,html,full=false){return`<div class="field ${full?"full":""}"><label>${label}</label>${html}</div>`;}
-function renderSettings(){let s="";switch(activeTool.settings){
-case"imgpdf":s=field("PDF Page Size",select("pageSize",["A4","Letter","Legal","A3","Fit to image"],"A4"))+field("Orientation",select("orientation",["Portrait","Landscape","Auto"],"Portrait"))+field("Image placement",select("fit",["Fit inside page","Fill page","Original proportion"],"Fit inside page"))+field("Page margin (mm)",input("margin",10,"number","0"))+field("PDF filename",input("filename","converted-images.pdf","text"),true);break;
-case"pdfimg":s=field("Image format",select("format",["PNG","JPEG"],"PNG"))+field("Resolution",select("scale",["1x (standard)","1.5x (sharp)","2x (high quality)","3x (very high)"],"2x (high quality)"))+field("Pages",input("pages","all","text","all or 1,3-5"))+field("Output filename",input("filename","pdf-pages","text"),true);break;
-case"textpdf":s=field("PDF page size",select("pageSize",["A4","Letter","Legal"],"A4"))+field("Font size",input("fontSize",12,"number","8–48"))+field("Text content",`<textarea id="textContent" placeholder="Type or paste your text here…"></textarea>`,true)+field("PDF filename",input("filename","text-document.pdf","text"),true);break;
-case"pdftext":s=field("Pages",input("pages","all","text","all or 1,3-5"))+field("Text filename",input("filename","extracted-text.txt","text"),true);break;
-case"merge":s=field("Output filename",input("filename","merged.pdf","text"),true)+`<p class="hint full">Select PDFs in the order you want them merged. Drag sorting is not enabled; remove and re-add files in the correct order if needed.</p>`;break;
-case"compress":s=field("Output filename",input("filename","compressed.pdf","text"),true)+`<p class="hint full">This browser-only option re-saves the PDF and may reduce metadata or structural overhead. It does not guarantee a large reduction in file size or re-encode embedded images.</p>`;break;
-case"resizepdf":s=field("Page size",select("pageSize",["A4","A3","A5","Letter","Legal"],"A4"))+field("Orientation",select("orientation",["Portrait","Landscape"],"Portrait"))+field("Output filename",input("filename","resized.pdf","text"),true)+`<p class="hint full">Changes the page boxes. Existing content may not scale to fill the new page size.</p>`;break;
-case"resizeimg":s=field("Width (px)",input("width",1200,"number","pixels"))+field("Height (px)",input("height",1200,"number","pixels"))+field("Keep proportions",`<select id="keep"><option value="yes">Yes</option><option value="no">No</option></select>`)+field("Output format",select("format",["PNG","JPEG","WEBP"],"PNG"))+field("Quality (JPEG/WEBP)",input("quality",90,"number","1–100"))+field("Filename",input("filename","resized-image","text"),true);break;
-case"rotatepdf":s=field("Rotation",select("rotation",["90° clockwise","180°","270° clockwise"],"90° clockwise"))+field("Output filename",input("filename","rotated.pdf","text"),true);break;
-case"rotateimg":s=field("Rotation",select("rotation",["90° clockwise","180°","270° clockwise"],"90° clockwise"))+field("Output format",select("format",["PNG","JPEG","WEBP"],"PNG"))+field("Filename",input("filename","rotated-image","text"),true);break;
-case"split":s=field("Pages to export",input("pages","1","text","e.g. 1,3-5 or all"))+field("Output filename prefix",input("filename","split-page","text"),true)+`<p class="hint full">Each selected page will be saved separately inside a ZIP file.</p>`;break;
-case"cropimg":s=field("Left crop (px)",input("left",0,"number","pixels"))+field("Top crop (px)",input("top",0,"number","pixels"))+field("Right crop (px)",input("right",0,"number","pixels"))+field("Bottom crop (px)",input("bottom",0,"number","pixels"))+field("Output format",select("format",["PNG","JPEG","WEBP"],"PNG"))+field("Filename",input("filename","cropped-image","text"),true);break;
-}$("settings").innerHTML=s;}
-function select(id,opts,val){return`<select id="${id}">${opts.map(x=>`<option ${x===val?"selected":""}>${x}</option>`).join("")}</select>`;}
-function input(id,val,type="text",ph=""){return`<input id="${id}" type="${type}" value="${val}" placeholder="${ph}">`;}
-function val(id,def=""){return $(id)?.value??def;}
-function showStatus(msg,type="info"){$("status").className="status "+type;$("status").textContent=msg;}
-function hideStatus(){$("status").className="status";$("status").textContent="";}
-function progress(p,msg){$("progressWrap").style.display="block";$("progressBar").style.width=Math.max(0,Math.min(100,p))+"%";$("progressLabel").textContent=msg||`${Math.round(p)}%`;}
-function doneProgress(){$("progressBar").style.width="100%";$("progressLabel").textContent="Done";}
-function clearProgress(){$("progressWrap").style.display="none";$("progressBar").style.width="0%";}
-function blobFile(blob,name){return{name,blob,url:URL.createObjectURL(blob),size:blob.size};}
-function showResults(files,text="Your converted file is ready."){outputFiles=files;$("result").classList.add("show");$("resultText").textContent=text;$("resultActions").innerHTML=files.map((f,i)=>`<a class="btn primary" href="${f.url}" download="${escapeHTML(f.name)}">↓ Download ${escapeHTML(f.name)}</a>`).join("");}
-function downloadBlob(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-async function convertFiles(){if(!activeTool)return;if(!selectedFiles.length&&activeTool.id!=="textpdf"){showStatus("Please upload the required file(s) first.","error");return;}hideStatus();$("result").classList.remove("show");$("convertBtn").disabled=true;$("convertBtn").textContent="Working…";progress(3,"Preparing files…");try{let res=await runTool();if(res&&res.length){doneProgress();showResults(res);showStatus("Conversion completed successfully.","success");}else{throw new Error("No output was generated. Please check the selected files and settings.");}}catch(e){console.error(e);showStatus(friendlyError(e),"error");}finally{$("convertBtn").disabled=false;$("convertBtn").textContent="Convert Now →";}}
-function friendlyError(e){let m=e?.message||String(e);if(/data/.test(m)&&/undefined/.test(m))return"File decoder returned an empty result. This format may need another decoder, or the file may be damaged. Try exporting the image to PNG/JPEG first.";if(/password/i.test(m))return"This PDF appears to be password-protected. Unlock it with permission before converting.";if(/worker/i.test(m))return"PDF engine could not start. Check your internet connection and reload the page.";return"Conversion failed: "+m;}
-async function runTool(){switch(activeTool.id){case"imgpdf":return imageToPDF();case"pdfimg":return pdfToImage();case"textpdf":return textToPDF();case"pdftext":return pdfToText();case"merge":return mergePDF();case"compress":return compressPDF();case"resizepdf":return resizePDF();case"resizeimg":return resizeImage();case"rotatepdf":return rotatePDF();case"rotateimg":return rotateImage();case"split":return splitPDF();case"cropimg":return cropImage();}}
-async function normalizeImage(file){let type=file.type.toLowerCase(),name=file.name.toLowerCase();if(type==="image/heic"||type==="image/heif"||/\.heic$|\.heif$/.test(name)){if(!window.heic2any)throw Error("HEIC decoder did not load. Check your internet connection.");let converted=await heic2any({blob:file,toType:"image/png"});return Array.isArray(converted)?converted[0]:converted;}
-if(/tiff/.test(type)||/\.tif{1,2}$/.test(name)){if(!window.UTIF)throw Error("TIFF decoder did not load.");let buf=await file.arrayBuffer(),imgs=UTIF.decode(buf);if(!imgs.length)throw Error("No image page found in TIFF.");UTIF.decodeImage(buf,imgs[0]);let rgba=UTIF.toRGBA8(imgs[0]),canvas=document.createElement("canvas");canvas.width=imgs[0].width;canvas.height=imgs[0].height;let ctx=canvas.getContext("2d"),im=ctx.createImageData(canvas.width,canvas.height);im.data.set(rgba);ctx.putImageData(im,0,0);return await canvasBlob(canvas,"image/png");}
-return file;}
-async function loadImageFile(file){let normalized=await normalizeImage(file);if(normalized instanceof Blob){return await createImageFromBlob(normalized);}return await createImageFromBlob(normalized);}
-function createImageFromBlob(blob){return new Promise((resolve,reject)=>{let url=URL.createObjectURL(blob),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);resolve(im);};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error("Browser cannot decode this image format. Try a PNG/JPEG copy or use a compatible browser."));};im.src=url;});}
-function canvasBlob(canvas,type="image/png",quality=.92){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Canvas could not export this image type.")),type,quality));}
-function canvasFromImage(im,w=im.naturalWidth,h=im.naturalHeight){let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);return c;}
-const pageSizes={A4:[595.28,841.89],A3:[841.89,1190.55],A5:[419.53,595.28],Letter:[612,792],Legal:[612,1008]};
-async function imageToPDF(){let {jsPDF}=window.jspdf,doc=null,margin=Math.max(0,+val("margin",10))*2.83465,ps=val("pageSize","A4"),orient=val("orientation","Portrait"),fit=val("fit","Fit inside page");for(let i=0;i<selectedFiles.length;i++){progress(8+80*i/selectedFiles.length,`Converting image ${i+1} of ${selectedFiles.length}…`);let im=await loadImageFile(selectedFiles[i]),w=im.naturalWidth,h=im.naturalHeight;let size=ps==="Fit to image"?[w*72/96+margin*2,h*72/96+margin*2]:pageSizes[ps]||pageSizes.A4;if(orient==="Landscape"||(orient==="Auto"&&w>h)){if(size[1]>size[0])size=[size[1],size[0]];}else if(orient==="Portrait"&&size[0]>size[1])size=[size[1],size[0]];if(doc)doc.addPage(size, size[0]>size[1]?"landscape":"portrait");else doc=new jsPDF({unit:"pt",format:size,orientation:size[0]>size[1]?"landscape":"portrait"});let availW=Math.max(1,size[0]-margin*2),availH=Math.max(1,size[1]-margin*2),scale=fit==="Original proportion"?Math.min(1,availW/(w*72/96),availH/(h*72/96)):fit==="Fill page"?Math.max(availW/w,availH/h):Math.min(availW/w,availH/h);let dw=w*scale,dh=h*scale,x=(size[0]-dw)/2,y=(size[1]-dh)/2;let c=canvasFromImage(im),data=c.toDataURL("image/jpeg",.94);doc.addImage(data,"JPEG",x,y,dw,dh,undefined,"FAST");}return[blobFile(doc.output("blob"),safeName(val("filename","converted-images.pdf"),"pdf"))];}
-function parsePages(s,total){if(!s||s.trim().toLowerCase()==="all")return Array.from({length:total},(_,i)=>i);let out=new Set();s.split(",").forEach(part=>{let p=part.trim();if(p.includes("-")){let[a,b]=p.split("-").map(Number);for(let n=Math.max(1,a);n<=Math.min(total,b);n++)out.add(n-1);}else{let n=Number(p);if(n>=1&&n<=total)out.add(n-1);}});return[...out].sort((a,b)=>a-b);}
-async function pdfToImage(){let f=selectedFiles[0],buf=await f.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise,scale=val("scale","2x").startsWith("3")?3:val("scale","2x").startsWith("1.5")?1.5:val("scale","2x").startsWith("1x")?1:2,format=val("format","PNG").toLowerCase(),pages=parsePages(val("pages","all"),pdf.numPages),zip=new JSZip();for(let j=0;j<pages.length;j++){let n=pages[j]+1;progress(10+80*j/pages.length,`Rendering PDF page ${n} of ${pdf.numPages}…`);let page=await pdf.getPage(n),vp=page.getViewport({scale}),c=document.createElement("canvas");c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;let blob=await canvasBlob(c,format==="jpeg"?"image/jpeg":"image/png",.92);zip.file(`page-${String(n).padStart(3,"0")}.${format==="jpeg"?"jpg":"png"}`,blob);}return[blobFile(await zip.generateAsync({type:"blob"}),safeName(val("filename","pdf-pages"),"zip"))];}
-async function textToPDF(){let text=val("textContent","");if(!text.trim())throw Error("Please type or paste text into the text box.");let {jsPDF}=window.jspdf,doc=new jsPDF({format:val("pageSize","A4")}),size=Math.max(8,Math.min(48,+val("fontSize",12)||12));doc.setFont("helvetica","normal");doc.setFontSize(size);let lines=doc.splitTextToSize(text,doc.internal.pageSize.getWidth()-40);doc.text(lines,20,25);return[blobFile(doc.output("blob"),safeName(val("filename","text-document.pdf"),"pdf"))];}
-async function pdfToText(){let pdf=await pdfjsLib.getDocument({data:await selectedFiles[0].arrayBuffer()}).promise,pages=parsePages(val("pages","all"),pdf.numPages),text="";for(let j=0;j<pages.length;j++){progress(10+80*j/pages.length,`Extracting page ${pages[j]+1}…`);let p=await pdf.getPage(pages[j]+1),c=await p.getTextContent();text+=`\n\n--- Page ${pages[j]+1} ---\n`+c.items.map(x=>x.str).join(" ");}return[blobFile(new Blob([text],{type:"text/plain;charset=utf-8"}),safeName(val("filename","extracted-text.txt"),"txt"))];}
-async function mergePDF(){if(selectedFiles.length<2)throw Error("Please select at least two PDF files to merge.");let merged=await PDFLib.PDFDocument.create();for(let i=0;i<selectedFiles.length;i++){progress(10+80*i/selectedFiles.length,`Adding PDF ${i+1}…`);let src=await PDFLib.PDFDocument.load(await selectedFiles[i].arrayBuffer()),pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p));}return[blobFile(new Blob([await merged.save()],{type:"application/pdf"}),safeName(val("filename","merged.pdf"),"pdf"))];}
-async function compressPDF(){let pdf=await PDFLib.PDFDocument.load(await selectedFiles[0].arrayBuffer());progress(60,"Re-saving PDF…");let bytes=await pdf.save({useObjectStreams:true,addDefaultPage:false});return[blobFile(new Blob([bytes],{type:"application/pdf"}),safeName(val("filename","compressed.pdf"),"pdf"))];}
-async function resizePDF(){let pdf=await PDFLib.PDFDocument.load(await selectedFiles[0].arrayBuffer()),size=pageSizes[val("pageSize","A4")]||pageSizes.A4,ori=val("orientation","Portrait");if(ori==="Landscape"&&size[0]<size[1]||ori==="Portrait"&&size[0]>size[1])size=[size[1],size[0]];pdf.getPages().forEach(p=>p.setSize(size[0],size[1]));return[blobFile(new Blob([await pdf.save()],{type:"application/pdf"}),safeName(val("filename","resized.pdf"),"pdf"))];}
-async function rotatePDF(){let pdf=await PDFLib.PDFDocument.load(await selectedFiles[0].arrayBuffer()),r=val("rotation","90").startsWith("180")?180:val("rotation","90").startsWith("270")?270:90;pdf.getPages().forEach(p=>p.setRotation(PDFLib.degrees((p.getRotation().angle+r)%360)));return[blobFile(new Blob([await pdf.save()],{type:"application/pdf"}),safeName(val("filename","rotated.pdf"),"pdf"))];}
-function getRotation(){let s=val("rotation","90");return s.startsWith("180")?180:s.startsWith("270")?270:90;}
-async function transformImage(){let im=await loadImageFile(selectedFiles[0]),rot=getRotation(),c=document.createElement("canvas"),w=im.naturalWidth,h=im.naturalHeight;if(rot===90||rot===270){c.width=h;c.height=w;}else{c.width=w;c.height=h;}let ctx=c.getContext("2d");ctx.translate(c.width/2,c.height/2);ctx.rotate(rot*Math.PI/180);ctx.drawImage(im,-w/2,-h/2);return c;}
-function imageType(){let f=val("format","PNG").toUpperCase();return f==="JPEG"?"image/jpeg":f==="WEBP"?"image/webp":"image/png";}
-function safeName(n,ext){n=(n||"output").trim().replace(/[\\/:*?"<>|]+/g,"-");if(!n.toLowerCase().endsWith("."+ext))n+="."+ext;return n;}
-async function rotateImage(){let c=await transformImage(),blob=await canvasBlob(c,imageType(),Math.max(.1,Math.min(1,(+val("quality",90)||90)/100)));return[blobFile(blob,safeName(val("filename","rotated-image"),imageType().split("/")[1]))];}
-async function resizeImage(){let im=await loadImageFile(selectedFiles[0]),w=Math.max(1,+val("width",1200)||1200),h=Math.max(1,+val("height",1200)||1200);if(val("keep","yes")==="yes"){let ratio=Math.min(w/im.naturalWidth,h/im.naturalHeight);w=Math.round(im.naturalWidth*ratio);h=Math.round(im.naturalHeight*ratio);}let c=canvasFromImage(im,w,h),blob=await canvasBlob(c,imageType(),Math.max(.1,Math.min(1,(+val("quality",90)||90)/100)));return[blobFile(blob,safeName(val("filename","resized-image"),imageType().split("/")[1]))];}
-async function cropImage(){let im=await loadImageFile(selectedFiles[0]),l=Math.max(0,+val("left",0)||0),t=Math.max(0,+val("top",0)||0),r=Math.max(0,+val("right",0)||0),b=Math.max(0,+val("bottom",0)||0),w=im.naturalWidth-l-r,h=im.naturalHeight-t-b;if(w<1||h<1)throw Error("Crop values are too large for this image.");let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,l,t,w,h,0,0,w,h);return[blobFile(await canvasBlob(c,imageType(),.92),safeName(val("filename","cropped-image"),imageType().split("/")[1]))];}
-async function splitPDF(){let src=await PDFLib.PDFDocument.load(await selectedFiles[0].arrayBuffer()),pages=parsePages(val("pages","1"),src.getPageCount());if(!pages.length)throw Error("No valid page numbers selected.");let zip=new JSZip(),prefix=val("filename","split-page");for(let i=0;i<pages.length;i++){progress(10+80*i/pages.length,`Creating page ${pages[i]+1}…`);let doc=await PDFLib.PDFDocument.create(),copied=await doc.copyPages(src,[pages[i]]);copied.forEach(p=>doc.addPage(p));zip.file(`${prefix}-${pages[i]+1}.pdf`,await doc.save());}return[blobFile(await zip.generateAsync({type:"blob"}),safeName(prefix+"-files","zip"))];}
+let files=[],cur=null;
+const stars=()=>[0,1,2,3].map(i=>`<span class="star" style="left:${10+Math.random()*80}%;top:${10+Math.random()*75}%;font-size:${8+Math.random()*8}px;animation-delay:${i*.8}s">✦</span>`).join('');
+$('#grid').innerHTML=TOOLS.map(t=>`<div class="tool" data-id="${t[0]}">${stars()}<span class="i">${t[1]}</span><b>${t[2]}</b></div>`).join('');
+document.querySelectorAll('.tool').forEach(el=>{
+ el.onclick=()=>openTool(el.dataset.id);
+ el.onpointermove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateY(-6px)`};
+ el.onpointerleave=()=>el.style.transform='';
+});
+$('#mode').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('m',document.body.classList.contains('light')?'l':'d')}catch(e){}};
+try{if(localStorage.getItem('m')==='l')document.body.classList.add('light')}catch(e){}
+
+function openTool(id){
+ cur=TOOLS.find(t=>t[0]===id);files=[];
+ const p=$('#panel');p.style.display='block';
+ let h=`<h3>${cur[1]} ${cur[2]}</h3>`;
+ if(cur[3]==='txt') h+=`<textarea id="txt" placeholder="Type or paste your text here..."></textarea>`;
+ else h+=`<label class="drop" id="drop"><input type="file" id="fi" hidden ${cur[5]?'multiple':''} accept="${cur[4]}">📂 Choose a file or drop it here<div style="font-size:.8rem;margin-top:6px">All formats supported (HEIC, JPG, PNG, WEBP...)</div></label><div class="thumbs" id="thumbs"></div>`;
+ if(id==='resize') h+=`<div class="row"><input type="number" id="w" placeholder="Width (px)"><input type="number" id="hh" placeholder="Height (px)"></div>`;
+ if(id==='resol') h+=`<select id="sc"><option value=".25">25% (much smaller)</option><option value=".5">50% (smaller)</option><option value="1.5">150% (larger)</option><option value="2">200% (larger)</option><option value="3">300% (much larger)</option></select>`;
+ if(id==='split') h+=`<input type="text" id="pg" placeholder="Page numbers, e.g. 1-3,5,8">`;
+ if(id==='img2pdf') h+=`<select id="fmt"><option value="fit">Page size matches image</option><option value="a4">A4 page</option></select>`;
+ if(id==='pdf2img') h+=`<select id="ofmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select>`;
+ h+=`<div class="bar" id="bar"><div></div></div><button class="btn" id="go">Convert</button><div id="msg"></div><div id="out"></div>`;
+ p.innerHTML=h;p.scrollIntoView({behavior:'smooth'});
+ $('#go').onclick=run;
+ if($('#fi')){
+  $('#fi').onchange=e=>addFiles([...e.target.files]);
+  const d=$('#drop');
+  d.ondragover=e=>{e.preventDefault();d.classList.add('over')};
+  d.ondragleave=()=>d.classList.remove('over');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('over');addFiles([...e.dataTransfer.files])};
+ }
+}
+function msg(t){$('#msg').textContent=t}
+function prog(v){const b=$('#bar');b.style.display='block';b.firstElementChild.style.width=v+'%'}
+async function addFiles(a){
+ if(!cur[5])files=[];
+ for(const f of a){try{files.push(cur[3]==='img'?await normImg(f):f)}catch(e){msg('Could not read file: '+f.name)}}
+ renderThumbs();
+}
+async function normImg(f){
+ if(/heic|heif/i.test(f.type+f.name)){
+  const b=await heic2any({blob:f,toType:'image/jpeg',quality:.92});
+  return new File([Array.isArray(b)?b[0]:b],f.name.replace(/\.\w+$/,'.jpg'),{type:'image/jpeg'});
+ }
+ return f;
+}
+function renderThumbs(){
+ $('#thumbs').innerHTML=files.map((f,i)=>`<div class="th">${f.type.startsWith('image')?`<img src="${URL.createObjectURL(f)}">`:'📄<br>'+f.name.slice(0,10)}<i onclick="rm(${i})">×</i></div>`).join('');
+ msg(files.length?files.length+' file(s) ready':'');
+}
+function rm(i){files.splice(i,1);renderThumbs()}
+function loadImg(f){return new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(f)})}
+function toBlob(c,t,q){return new Promise(r=>c.toBlob(r,t,q))}
+function dl(blob,name){$('#out').innerHTML+=`<a class="dl" href="${URL.createObjectURL(blob)}" download="${name}">⬇️ Download: ${name}</a>`}
+function parsePages(s,n){
+ const set=new Set();
+ s.split(',').forEach(x=>{const m=x.trim().split('-').map(Number);
+  if(m.length===1&&m[0])set.add(m[0]-1);
+  else if(m.length===2)for(let i=m[0];i<=m[1];i++)set.add(i-1)});
+ return [...set].filter(i=>i>=0&&i<n).sort((a,b)=>a-b);
+}
+async function run(){
+ const id=cur[0],btn=$('#go');$('#out').innerHTML='';
+ if(cur[3]!=='txt'&&!files.length)return msg('Please upload a file first');
+ btn.disabled=true;msg('Converting… please wait ✨');prog(5);
+ try{
+  if(id==='img2pdf'){
+   const pdf=await PDFDocument.create(),fit=$('#fmt').value==='fit';
+   for(let k=0;k<files.length;k++){
+    const im=await loadImg(files[k]),c=document.createElement('canvas');
+    c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
+    const img=await pdf.embedJpg(await(await toBlob(c,'image/jpeg',.92)).arrayBuffer()),W=img.width,H=img.height;
+    if(fit)pdf.addPage([W,H]).drawImage(img,{x:0,y:0,width:W,height:H});
+    else{const pw=595,ph=842,s=Math.min((pw-40)/W,(ph-40)/H);pdf.addPage([pw,ph]).drawImage(img,{x:(pw-W*s)/2,y:(ph-H*s)/2,width:W*s,height:H*s})}
+    prog(10+80*(k+1)/files.length);
+   }
+   dl(new Blob([await pdf.save()],{type:'application/pdf'}),'jovan-images.pdf');
+  }
+  else if(id==='pdf2img'){
+   const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise,t=$('#ofmt').value,ex=t.split('/')[1].replace('jpeg','jpg');
+   for(let i=1;i<=pdf.numPages;i++){
+    const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=document.createElement('canvas');
+    c.width=vp.width;c.height=vp.height;
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    dl(await toBlob(c,t,.95),`page-${i}.${ex}`);prog(100*i/pdf.numPages);
+   }
+  }
+  else if(id==='txt2pdf'){
+   const t=$('#txt').value.trim();if(!t)throw'Please enter some text';
+   const d=document.createElement('div');
+   d.style.cssText='position:fixed;left:-9999px;width:700px;padding:40px;background:#fff;color:#000;font:16px/1.7 Poppins,sans-serif;white-space:pre-wrap';
+   d.textContent=t;document.body.appendChild(d);
+   const {jsPDF}=window.jspdf,doc=new jsPDF('p','pt','a4');
+   await doc.html(d,{x:20,y:20,width:555,windowWidth:700,html2canvas:{scale:.79}}).catch(()=>{});
+   d.remove();dl(doc.output('blob'),'jovan-text.pdf');prog(100);
+  }
+  else if(id==='pdf2txt'){
+   const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise;let all='';
+   for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();all+=c.items.map(x=>x.str).join(' ')+'\n\n';prog(100*i/pdf.numPages)}
+   $('#out').innerHTML=`<textarea id="res">${all.replace(/</g,'&lt;')}</textarea><button class="btn" onclick="navigator.clipboard.writeText($('#res').value);msg('Copied ✅')">📋 Copy Text</button>`;
+  }
+  else if(id==='resize'){
+   const w=+$('#w').value,h=+$('#hh').value;if(!w&&!h)throw'Enter a width or height';
+   const im=await loadImg(files[0]),r=im.naturalWidth/im.naturalHeight,W=w||Math.round(h*r),H=h||Math.round(w/r),c=document.createElement('canvas');
+   c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);
+   dl(await toBlob(c,'image/png'),`resized-${W}x${H}.png`);prog(100);
+  }
+  else if(id==='resol'){
+   const s=+$('#sc').value,im=await loadImg(files[0]),c=document.createElement('canvas');
+   c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+   const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
+   dl(await toBlob(c,'image/png'),`resolution-${c.width}x${c.height}.png`);prog(100);
+  }
+  else if(id==='merge'){
+   const out=await PDFDocument.create();
+   for(let k=0;k<files.length;k++){const d=await PDFDocument.load(await files[k].arrayBuffer(),{ignoreEncryption:true});(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p));prog(100*(k+1)/files.length)}
+   dl(new Blob([await out.save()],{type:'application/pdf'}),'jovan-merged.pdf');
+  }
+  else if(id==='split'){
+   const src=await PDFDocument.load(await files[0].arrayBuffer(),{ignoreEncryption:true}),idx=parsePages($('#pg').value,src.getPageCount());
+   if(!idx.length)throw'Enter valid page numbers';
+   const out=await PDFDocument.create();(await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
+   dl(new Blob([await out.save()],{type:'application/pdf'}),'jovan-split.pdf');prog(100);
+  }
+  else if(id==='compress'){
+   const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise,out=await PDFDocument.create();
+   for(let i=1;i<=pdf.numPages;i++){
+    const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1.2}),c=document.createElement('canvas');
+    c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    const im=await out.embedJpg(await(await toBlob(c,'image/jpeg',.6)).arrayBuffer());
+    out.addPage([vp.width,vp.height]).drawImage(im,{x:0,y:0,width:vp.width,height:vp.height});prog(100*i/pdf.numPages);
+   }
+   const b=new Blob([await out.save()],{type:'application/pdf'});
+   dl(b,'jovan-compressed.pdf');msg(`Before: ${(files[0].size/1024).toFixed(0)} KB → After: ${(b.size/1024).toFixed(0)} KB ✅`);
+   btn.disabled=false;return;
+  }
+  else if(id==='mimg'){
+   const ims=await Promise.all(files.map(loadImg)),W=900,hs=ims.map(i=>Math.round(i.naturalHeight*W/i.naturalWidth)),c=document.createElement('canvas');
+   c.width=W;c.height=hs.reduce((a,b)=>a+b,0);const x=c.getContext('2d');let y=0;
+   ims.forEach((i,k)=>{x.drawImage(i,0,y,W,hs[k]);y+=hs[k]});
+   dl(await toBlob(c,'image/jpeg',.85),'jovan-merged.jpg');prog(100);
+  }
+  msg('Done! ✅ Download your file below');
+ }catch(e){msg('Error: '+(e.message||e))}
+ btn.disabled=false;
+}
 </script>
 </body>
 </html>
